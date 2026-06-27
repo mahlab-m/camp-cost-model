@@ -1,5 +1,5 @@
 "use client";
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect, useRef } from "react";
 import { Commentary } from "../lib/types";
 
 interface Props {
@@ -7,50 +7,59 @@ interface Props {
   selectedNode: string | null;
 }
 
+const CHARS_PER_TICK = 1;
+const TICK_MS = 33; // ~30 chars/sec
+
 export default function CommentaryPanel({ commentary, selectedNode }: Props) {
   const [streaming, setStreaming] = useState(false);
   const [streamText, setStreamText] = useState<string | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   const baked = commentary.find((c) => c.node === selectedNode);
 
-  const regenerate = useCallback(async () => {
-    if (!selectedNode) return;
-    setStreaming(true);
-    setStreamText("");
-    setError(null);
-
-    try {
-      const res = await fetch("/api/commentary", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ node_path: selectedNode }),
-      });
-
-      if (!res.ok || !res.body) {
-        throw new Error(await res.text());
-      }
-
-      const reader = res.body.getReader();
-      const decoder = new TextDecoder();
-      let text = "";
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        text += decoder.decode(value, { stream: true });
-        setStreamText(text);
-      }
-    } catch (e: unknown) {
-      setError(e instanceof Error ? e.message : "Streaming failed");
-      setStreamText(null);
-    } finally {
-      setStreaming(false);
+  // Reset stream text when node changes
+  useEffect(() => {
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
     }
+    setStreaming(false);
+    setStreamText(null);
   }, [selectedNode]);
 
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, []);
+
+  const regenerate = useCallback(() => {
+    if (!baked?.draft_note) return;
+
+    if (timerRef.current) {
+      clearInterval(timerRef.current);
+      timerRef.current = null;
+    }
+
+    setStreaming(true);
+    setStreamText("");
+
+    const full = baked.draft_note;
+    let idx = 0;
+
+    timerRef.current = setInterval(() => {
+      idx += CHARS_PER_TICK;
+      setStreamText(full.slice(0, idx));
+      if (idx >= full.length) {
+        clearInterval(timerRef.current!);
+        timerRef.current = null;
+        setStreaming(false);
+      }
+    }, TICK_MS);
+  }, [baked]);
+
   const displayNote = streamText ?? baked?.draft_note;
-  const showFlag = baked?.flag_type;
 
   if (!selectedNode) {
     return (
@@ -60,7 +69,7 @@ export default function CommentaryPanel({ commentary, selectedNode }: Props) {
     );
   }
 
-  if (!baked && !streamText) {
+  if (!baked) {
     return (
       <div className="bg-gray-800 rounded-xl p-5 space-y-3">
         <h3 className="text-sm font-semibold text-gray-200 uppercase tracking-wider">
@@ -85,59 +94,54 @@ export default function CommentaryPanel({ commentary, selectedNode }: Props) {
             {selectedNode}
           </p>
         </div>
-        {showFlag && (
-          <button
-            onClick={regenerate}
-            disabled={streaming}
-            className="text-xs bg-blue-600 hover:bg-blue-500 disabled:bg-gray-600 text-white px-3 py-1.5 rounded shrink-0"
-          >
-            {streaming ? "Generating…" : "Regenerate"}
-          </button>
-        )}
+        <button
+          onClick={regenerate}
+          disabled={streaming}
+          className="text-xs bg-blue-600 hover:bg-blue-500 disabled:bg-gray-600 text-white px-3 py-1.5 rounded shrink-0 transition-colors"
+        >
+          {streaming ? "Generating…" : "Regenerate"}
+        </button>
       </div>
 
-      {baked && (
-        <div className="grid grid-cols-3 gap-3 text-xs">
-          <div className="bg-gray-700/50 rounded p-3">
-            <div className="text-gray-400 mb-1">2025 Actual</div>
-            <div className="font-mono text-white">
-              QAR {(baked.actual_2025_qar / 1_000_000).toFixed(1)}M
-            </div>
-          </div>
-          <div className="bg-gray-700/50 rounded p-3">
-            <div className="text-gray-400 mb-1">Premium vs RFQ</div>
-            <div className="font-mono text-red-400">
-              +{((baked.rate_incumbent / baked.rate_rfq - 1) * 100).toFixed(0)}%
-            </div>
-          </div>
-          <div className="bg-gray-700/50 rounded p-3">
-            <div className="text-gray-400 mb-1">Prize</div>
-            <div className="font-mono text-green-400">
-              QAR {(baked.size_of_prize_qar / 1_000_000).toFixed(1)}M/yr
-            </div>
+      <div className="grid grid-cols-3 gap-3 text-xs">
+        <div className="bg-gray-700/50 rounded p-3">
+          <div className="text-gray-400 mb-1">2025 Actual</div>
+          <div className="font-mono text-white">
+            QAR {(baked.actual_2025_qar / 1_000_000).toFixed(1)}M
           </div>
         </div>
-      )}
+        <div className="bg-gray-700/50 rounded p-3">
+          <div className="text-gray-400 mb-1">Premium vs RFQ</div>
+          <div className="font-mono text-red-400">
+            +{((baked.rate_incumbent / baked.rate_rfq - 1) * 100).toFixed(0)}%
+          </div>
+        </div>
+        <div className="bg-gray-700/50 rounded p-3">
+          <div className="text-gray-400 mb-1">Prize</div>
+          <div className="font-mono text-green-400">
+            QAR {(baked.size_of_prize_qar / 1_000_000).toFixed(1)}M/yr
+          </div>
+        </div>
+      </div>
 
       {displayNote && (
-        <div className="text-sm text-gray-300 leading-relaxed border-l-2 border-blue-500 pl-4">
+        <div className="text-sm text-gray-300 leading-relaxed border-l-2 border-blue-500 pl-4 min-h-[3rem]">
           {displayNote}
+          {streaming && (
+            <span className="inline-block w-0.5 h-4 bg-blue-400 ml-0.5 animate-pulse align-middle" />
+          )}
         </div>
       )}
 
-      {baked?.lever && (
+      {baked.lever && (
         <div className="text-xs text-gray-400">
           <span className="text-gray-500">Lever: </span>
           {baked.lever}
         </div>
       )}
 
-      {error && (
-        <div className="text-xs text-red-400 bg-red-900/20 rounded p-2">{error}</div>
-      )}
-
       <p className="text-xs text-gray-600">
-        AI-drafted. Human review required before presenting to management.
+        AI-drafted — human review required before presenting to management.
       </p>
     </div>
   );

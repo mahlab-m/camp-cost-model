@@ -1,0 +1,41 @@
+{
+  "category_escalation": {
+    "accommodation": 0.05,
+    "catering": 0.045,
+    "maintenance": 0.04,
+    "utilities": 0.04,
+    "services": 0.035
+  },
+  "contract_renewals": {
+    "catering": 2026,
+    "accommodation": 2027
+  },
+  "optimised_rates": {
+    "catering": {
+      "standard_worker_meal_qar": 16.20,
+      "staff_meal_qar": 24.50,
+      "executive_dining_cover_qar": 58.00
+    },
+    "accommodation": {
+      "staff_2share_per_bed_per_month": 3800,
+      "worker_8share_per_bed_per_month": 880,
+      "exec_villa_per_unit_per_month": 32000
+    }
+  },
+  "stressed_premium": 0.01,
+  "stressed_accommodation_renewal_spike": 0.05,
+  "flagged_nodes": {
+    "catering": [
+      "Camp Cost > Catering > Camp A > Executive Dining",
+      "Camp Cost > Catering > Camp A > Staff Meals",
+      "Camp Cost > Catering > Camp B > Staff Meals",
+      "Camp Cost > Catering > Camp C > Standard Meals",
+      "Camp Cost > Catering > Camp D > Standard Meals"
+    ],
+    "accommodation": [
+      "Camp Cost > Housing > Camp B > Rent/Lease",
+      "Camp Cost > Housing > Camp C > Rent/Lease",
+      "Camp Cost > Housing > Camp D > Rent/Lease"
+    ]
+  }
+}

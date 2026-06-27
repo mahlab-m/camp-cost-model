@@ -1,17 +1,19 @@
+export type Scenario = "base" | "optimised" | "stressed";
+
 export interface SliderState {
-  escalationRate: number;        // 0–0.08
-  occupancyPct: number;          // 0.5–1.0
-  headcountWorkers: number;      // 400–1200
-  headcountStaff: number;        // 250–800
-  mealPrice: number;             // 0.70–1.30  (multiplier on base rate)
+  occupancyPct: number;       // 0.5–1.0
+  headcountWorkers: number;   // 400–1200
+  headcountStaff: number;     // 250–800
+  mealPrice: number;          // 0.70–1.30 (multiplier on base rate)
+  monthsActuals: number;      // 1–12 (how many months of 2025 are confirmed)
 }
 
 export const DEFAULT_SLIDERS: SliderState = {
-  escalationRate: 0.035,
   occupancyPct: 0.92,
   headcountWorkers: 800,
   headcountStaff: 500,
   mealPrice: 1.0,
+  monthsActuals: 12,
 };
 
 export interface NodeActuals {
@@ -24,7 +26,7 @@ export interface TreeNode {
   is_leaf: boolean;
   actuals: NodeActuals;
   children: TreeNode[];
-  forecast?: NodeActuals;    // computed at runtime
+  forecast?: NodeActuals;
   flagged?: boolean;
 }
 
@@ -57,6 +59,21 @@ export interface DriverTables {
   };
 }
 
+export interface ForecastConfig {
+  category_escalation: Record<string, number>;
+  contract_renewals: Record<string, number>;
+  optimised_rates: {
+    catering: Record<string, number>;
+    accommodation: Record<string, number>;
+  };
+  stressed_premium: number;
+  stressed_accommodation_renewal_spike: number;
+  flagged_nodes: {
+    catering: string[];
+    accommodation: string[];
+  };
+}
+
 export interface Commentary {
   node: string;
   flag_type: string;
@@ -72,4 +89,10 @@ export interface ForecastResult {
   [nodePath: string]: {
     [year: string]: number;
   };
+}
+
+export interface ScenarioForecasts {
+  base: ForecastResult;
+  optimised: ForecastResult;
+  stressed: ForecastResult;
 }

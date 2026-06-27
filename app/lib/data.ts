@@ -1,10 +1,11 @@
-import { TreeNode, DriverTables, Commentary, ForecastResult } from "./types";
+import { TreeNode, DriverTables, Commentary, ForecastResult, ForecastConfig } from "./types";
 
 export interface AppData {
   tree: TreeNode;
   actuals: Record<string, Record<string, number>>;
   drivers: DriverTables;
   commentary: Commentary[];
+  forecastConfig: ForecastConfig;
 }
 
 let _cache: AppData | null = null;
@@ -12,21 +13,23 @@ let _cache: AppData | null = null;
 export async function loadData(): Promise<AppData> {
   if (_cache) return _cache;
 
-  const [treeRes, actualsRes, driversRes, commentaryRes] = await Promise.all([
+  const [treeRes, actualsRes, driversRes, commentaryRes, configRes] = await Promise.all([
     fetch("/data/tree_structure.json"),
     fetch("/data/actuals.json"),
     fetch("/data/driver_tables.json"),
     fetch("/data/commentary.json"),
+    fetch("/data/forecast_config.json"),
   ]);
 
-  const [treeJson, actuals, drivers, commentary] = await Promise.all([
+  const [treeJson, actuals, drivers, commentary, forecastConfig] = await Promise.all([
     treeRes.json(),
     actualsRes.json(),
     driversRes.json(),
     commentaryRes.json(),
+    configRes.json(),
   ]);
 
-  _cache = { tree: treeJson.root, actuals, drivers, commentary };
+  _cache = { tree: treeJson.root, actuals, drivers, commentary, forecastConfig };
   return _cache;
 }
 
@@ -36,7 +39,6 @@ export function fmt(qar: number): string {
   return `QAR ${qar.toFixed(0)}`;
 }
 
-/** Walk the tree and attach forecast values from a ForecastResult map. */
 export function attachForecast(node: TreeNode, forecast: ForecastResult, flaggedPaths: Set<string>): TreeNode {
   const forecastVals = forecast[node.path];
   const flagged = flaggedPaths.has(node.path);
@@ -48,7 +50,6 @@ export function attachForecast(node: TreeNode, forecast: ForecastResult, flagged
   };
 }
 
-/** Flatten all leaf nodes from a tree. */
 export function flatLeaves(node: TreeNode): TreeNode[] {
   if (node.is_leaf) return [node];
   return node.children.flatMap(flatLeaves);

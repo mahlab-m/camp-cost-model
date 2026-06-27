@@ -10,102 +10,135 @@ import {
   ReferenceLine,
   ResponsiveContainer,
 } from "recharts";
-import { segmentTotals } from "../lib/recalc";
-import { ForecastResult } from "../lib/types";
+import { totalByYear } from "../lib/recalc";
+import { ScenarioForecasts, Scenario } from "../lib/types";
 
 interface Props {
   actuals: Record<string, Record<string, number>>;
-  forecast: ForecastResult;
+  scenarios: ScenarioForecasts;
+  activeScenarios: Set<Scenario>;
   selectedNode: string | null;
+  monthsActuals: number;
+  estimate2025?: Record<string, number>;
 }
 
-const SEGMENT_COLORS: Record<string, string> = {
-  Housing: "#60a5fa",
-  Catering: "#34d399",
-  "Camp Services": "#f87171",
+const SCENARIO_STYLE: Record<string, { color: string; dash?: string; label: string }> = {
+  base:      { color: "#60a5fa", label: "Base" },
+  optimised: { color: "#34d399", dash: "6 3", label: "Optimised" },
+  stressed:  { color: "#f87171", dash: "6 3", label: "Stressed" },
 };
 
-function formatM(v: number | undefined) {
-  if (v === undefined) return "";
-  return `QAR ${(v / 1_000_000).toFixed(1)}M`;
+
+function fmtM(v: unknown) {
+  const n = Number(v);
+  if (isNaN(n)) return "";
+  return `QAR ${(n / 1_000_000).toFixed(1)}M`;
 }
 
-export default function ForecastChart({ actuals, forecast, selectedNode }: Props) {
+export default function ForecastChart({
+  actuals,
+  scenarios,
+  activeScenarios,
+  selectedNode,
+  monthsActuals,
+  estimate2025,
+}: Props) {
   const isRoot = !selectedNode || selectedNode === "Camp Cost";
+  const isPartial = monthsActuals < 12;
 
+  // ── Root view: total cost by year, scenario lines ─────────────────────────
   if (isRoot) {
-    // Stacked segment view
-    const totals = segmentTotals(actuals, forecast);
-    const years = Array.from(
-      new Set(
-        Object.values(totals).flatMap((rows) => rows.map((r) => r.year))
-      )
-    ).sort();
-
-    const data = years.map((yr) => {
-      const row: Record<string, number | string> = { year: yr };
-      for (const [seg, rows] of Object.entries(totals)) {
-        const entry = rows.find((r) => r.year === yr);
-        if (entry?.actual !== undefined) row[`${seg} actual`] = entry.actual;
-        if (entry?.forecast !== undefined) row[`${seg} forecast`] = entry.forecast;
-      }
-      return row;
+    const activeScenarioObj: Partial<ScenarioForecasts> = {};
+    Array.from(activeScenarios).forEach((sc) => {
+      activeScenarioObj[sc] = scenarios[sc];
     });
+
+    const data = totalByYear(actuals, activeScenarioObj, estimate2025);
 
     return (
       <div className="w-full h-72">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 8, right: 16, left: 16, bottom: 8 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-            <XAxis dataKey="year" stroke="#9ca3af" tick={{ fontSize: 11 }} />
+            <XAxis
+              dataKey="year"
+              stroke="#9ca3af"
+              tick={{ fontSize: 11 }}
+              tickFormatter={(v) => v === 2025 && isPartial ? "2025E" : String(v)}
+            />
             <YAxis
               stroke="#9ca3af"
               tick={{ fontSize: 11 }}
               tickFormatter={(v) => `${(v / 1e6).toFixed(0)}M`}
             />
-            <Tooltip formatter={(v) => formatM(Number(v))} />
+            <Tooltip formatter={(v) => fmtM(v)} />
             <Legend />
-            <ReferenceLine x={2025} stroke="#6b7280" strokeDasharray="4 4" label={{ value: "Forecast →", fill: "#9ca3af", fontSize: 10 }} />
-            {Object.entries(SEGMENT_COLORS).flatMap(([seg, color]) => [
-              <Line
-                key={`${seg}-a`}
-                dataKey={`${seg} actual`}
-                name={`${seg}`}
-                stroke={color}
-                strokeWidth={2}
-                dot={false}
-              />,
-              <Line
-                key={`${seg}-f`}
-                dataKey={`${seg} forecast`}
-                stroke={color}
-                strokeWidth={2}
-                strokeDasharray="5 3"
-                dot={false}
-                legendType="none"
-              />,
-            ])}
+            <ReferenceLine
+              x={2025}
+              stroke="#6b7280"
+              strokeDasharray="4 4"
+              label={{ value: "Forecast →", fill: "#9ca3af", fontSize: 10 }}
+            />
+
+            {/* Actuals line */}
+            <Line
+              dataKey="actual"
+              name={isPartial ? "Actuals (+ 2025E)" : "Actuals"}
+              stroke="#9ca3af"
+              strokeWidth={2}
+              dot={{ r: 3 }}
+              connectNulls
+            />
+
+            {/* Scenario forecast lines */}
+            {Array.from(activeScenarios).flatMap((sc) => {
+              const s = SCENARIO_STYLE[sc];
+              return [
+                <Line
+                  key={sc}
+                  dataKey={sc}
+                  name={s.label}
+                  stroke={s.color}
+                  strokeWidth={2}
+                  strokeDasharray={sc === "base" ? undefined : s.dash}
+                  dot={false}
+                  connectNulls
+                />,
+              ];
+            })}
           </LineChart>
         </ResponsiveContainer>
       </div>
     );
   }
 
-  // Single node view
+  // ── Single node view ──────────────────────────────────────────────────────
   const nodeActuals = actuals[selectedNode] ?? {};
-  const nodeForecast = forecast[selectedNode] ?? {};
-
   const allYears = Array.from(
-    new Set([...Object.keys(nodeActuals), ...Object.keys(nodeForecast)])
+    new Set([
+      ...Object.keys(nodeActuals),
+      ...Object.keys(scenarios.base[selectedNode] ?? {}),
+    ])
   )
     .map(Number)
     .sort();
 
-  const data = allYears.map((yr) => ({
-    year: yr,
-    actual: nodeActuals[String(yr)],
-    forecast: nodeForecast[String(yr)],
-  }));
+  const data = allYears.map((yr) => {
+    const row: Record<string, number | string> = { year: yr };
+    const isActualYear = yr <= 2025;
+    if (isActualYear) {
+      const val = yr === 2025 && estimate2025
+        ? estimate2025[selectedNode]
+        : nodeActuals[String(yr)];
+      if (val !== undefined) row["actual"] = val;
+    } else {
+      Array.from(activeScenarios).forEach((sc) => {
+        const val = scenarios[sc]?.[selectedNode]?.[String(yr)];
+        if (val !== undefined) row[sc] = val;
+      });
+    }
+    return row;
+  });
 
   const label = selectedNode.split(" > ").pop() ?? selectedNode;
 
@@ -115,17 +148,44 @@ export default function ForecastChart({ actuals, forecast, selectedNode }: Props
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 8, right: 16, left: 16, bottom: 8 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-          <XAxis dataKey="year" stroke="#9ca3af" tick={{ fontSize: 11 }} />
+          <XAxis
+            dataKey="year"
+            stroke="#9ca3af"
+            tick={{ fontSize: 11 }}
+            tickFormatter={(v) => v === 2025 && isPartial ? "2025E" : String(v)}
+          />
           <YAxis
             stroke="#9ca3af"
             tick={{ fontSize: 11 }}
             tickFormatter={(v) => `${(v / 1e6).toFixed(1)}M`}
           />
-          <Tooltip formatter={(v) => formatM(Number(v))} />
+          <Tooltip formatter={(v) => fmtM(v)} />
           <Legend />
           <ReferenceLine x={2025} stroke="#6b7280" strokeDasharray="4 4" />
-          <Line dataKey="actual" name={`${label} (actual)`} stroke="#60a5fa" strokeWidth={2} dot={{ r: 3 }} connectNulls />
-          <Line dataKey="forecast" name={`${label} (forecast)`} stroke="#60a5fa" strokeWidth={2} strokeDasharray="5 3" dot={false} connectNulls />
+
+          <Line
+            dataKey="actual"
+            name={`${label} (actual)`}
+            stroke="#9ca3af"
+            strokeWidth={2}
+            dot={{ r: 3 }}
+            connectNulls
+          />
+          {Array.from(activeScenarios).map((sc) => {
+            const s = SCENARIO_STYLE[sc];
+            return (
+              <Line
+                key={sc}
+                dataKey={sc}
+                name={`${label} (${s.label})`}
+                stroke={s.color}
+                strokeWidth={2}
+                strokeDasharray={sc === "base" ? undefined : s.dash}
+                dot={false}
+                connectNulls
+              />
+            );
+          })}
         </LineChart>
       </ResponsiveContainer>
     </div>

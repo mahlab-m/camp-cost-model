@@ -14,6 +14,7 @@ function Slider({
   step,
   format,
   onChange,
+  note,
 }: {
   label: string;
   value: number;
@@ -22,6 +23,7 @@ function Slider({
   step: number;
   format: (v: number) => string;
   onChange: (v: number) => void;
+  note?: string;
 }) {
   return (
     <div className="space-y-1">
@@ -38,6 +40,7 @@ function Slider({
         onChange={(e) => onChange(Number(e.target.value))}
         className="w-full accent-blue-500"
       />
+      {note && <p className="text-xs text-gray-600">{note}</p>}
     </div>
   );
 }
@@ -46,11 +49,13 @@ export default function SliderPanel({ sliders, onChange }: Props) {
   const set = (key: keyof SliderState, val: number) =>
     onChange({ ...sliders, [key]: val });
 
+  const isPartialYear = sliders.monthsActuals < 12;
+
   return (
     <div className="bg-gray-800 rounded-xl p-5 space-y-5">
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-semibold text-gray-200 uppercase tracking-wider">
-          Scenario Controls
+          Volume Assumptions
         </h3>
         <button
           onClick={() => onChange(DEFAULT_SLIDERS)}
@@ -61,14 +66,18 @@ export default function SliderPanel({ sliders, onChange }: Props) {
       </div>
 
       <Slider
-        label="Escalation rate"
-        value={sliders.escalationRate}
-        min={0}
-        max={0.08}
-        step={0.005}
-        format={(v) => `${(v * 100).toFixed(1)}%`}
-        onChange={(v) => set("escalationRate", v)}
+        label="Months of 2025 actuals"
+        value={sliders.monthsActuals}
+        min={1}
+        max={12}
+        step={1}
+        format={(v) => v === 12 ? "12 (full year)" : `${v}mo — 2025E`}
+        onChange={(v) => set("monthsActuals", v)}
+        note={isPartialYear ? `2025 showing estimate: ${sliders.monthsActuals}mo confirmed + ${12 - sliders.monthsActuals}mo driver-projected` : undefined}
       />
+
+      <div className="border-t border-gray-700" />
+
       <Slider
         label="Occupancy"
         value={sliders.occupancyPct}
@@ -84,7 +93,7 @@ export default function SliderPanel({ sliders, onChange }: Props) {
         min={400}
         max={1200}
         step={50}
-        format={(v) => `${v.toLocaleString()}`}
+        format={(v) => v.toLocaleString()}
         onChange={(v) => set("headcountWorkers", v)}
       />
       <Slider
@@ -93,7 +102,7 @@ export default function SliderPanel({ sliders, onChange }: Props) {
         min={250}
         max={800}
         step={25}
-        format={(v) => `${v.toLocaleString()}`}
+        format={(v) => v.toLocaleString()}
         onChange={(v) => set("headcountStaff", v)}
       />
       <Slider
@@ -105,6 +114,10 @@ export default function SliderPanel({ sliders, onChange }: Props) {
         format={(v) => `${(v * 100).toFixed(0)}%`}
         onChange={(v) => set("mealPrice", v)}
       />
+
+      <p className="text-xs text-gray-600 border-t border-gray-700 pt-3">
+        Escalation rates locked to contract terms. Use scenario toggle to flex.
+      </p>
     </div>
   );
 }
