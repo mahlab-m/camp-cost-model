@@ -1,0 +1,27 @@
+{
+  "catering_rfq_2025": {
+    "source_file": "rfq_catering_2025.txt",
+    "respondent": "Al Waha Catering Services W.L.L.",
+    "rates": {
+      "standard_worker_meal_qar": 16.2,
+      "staff_meal_qar": 24.5,
+      "executive_dining_cover_qar": 58.0,
+      "packed_lunch_qar": 11.0,
+      "late_night_meal_qar": 13.0
+    },
+    "escalation": "Qatar CPI + 1.5%, cap 4%",
+    "notes": "2-year initial term from 1 Jan 2026; 90-day mobilisation",
+    "_source": "fallback (hardcoded)"
+  },
+  "accommodation_rfq_2025": {
+    "source_file": "rfq_accommodation_2025.txt",
+    "respondent": "Peninsula Camp Solutions W.L.L.",
+    "rates": {
+      "staff_2share_per_bed_per_month_qar": 3800,
+      "worker_8share_per_bed_per_month_qar": 880
+    },
+    "escalation": "CPI + 1%, cap 3%",
+    "notes": "Min 12-month commitment; utilities pass-through, no cap",
+    "_source": "fallback (hardcoded)"
+  }
+}

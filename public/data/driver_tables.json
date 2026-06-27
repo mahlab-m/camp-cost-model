@@ -1,0 +1,60 @@
+{
+  "catering": {
+    "source_file": "contract_catering.txt",
+    "rates": {
+      "standard_worker_meal_qar": 18.5,
+      "staff_meal_qar": 27.0,
+      "executive_dining_cover_qar": 65.0,
+      "packed_field_lunch_qar": 12.0,
+      "late_night_shift_meal_qar": 14.5
+    },
+    "escalation": "CPI + 2% per annum, cap 5%",
+    "minimum_volumes": {
+      "standard_worker_meal": "500,000 meals/quarter"
+    },
+    "notes": "Rates are all-inclusive (ingredients, labour, consumables)",
+    "_source": "fallback (hardcoded) \u2014 replace by running consolidate.py"
+  },
+  "accommodation": {
+    "source_file": "contract_accommodation.txt",
+    "rates": {
+      "exec_villa_per_unit_per_month": 32000,
+      "exec_villa_units": 12,
+      "staff_2share_per_bed_per_month": 4200,
+      "staff_beds_camp_b": 500,
+      "worker_8share_per_bed_per_month": 950,
+      "worker_beds_camp_c": 600,
+      "worker_beds_camp_d": 200,
+      "utility_cap_camp_a_per_month": 30000,
+      "utility_cap_camp_b_per_month": 65000,
+      "utility_cap_camp_c_per_month": 36000,
+      "utility_cap_camp_d_per_month": 18000
+    },
+    "escalation": "5% flat per renewal year",
+    "minimum_volumes": {},
+    "notes": "Utility costs are pass-through at actual cost, capped at benchmarks above",
+    "_source": "fallback (hardcoded) \u2014 replace by running consolidate.py"
+  },
+  "camp_services": {
+    "source_file": "contract_camp_services.txt",
+    "rates": {
+      "security_per_guard_hour_qar": 45.0,
+      "security_supervisor_per_hour_qar": 62.0,
+      "cctv_operator_per_hour_qar": 38.0,
+      "cleaning_per_sqm_per_month_qar": 2.8,
+      "cleaning_deep_per_sqm_quarterly_qar": 8.5,
+      "cleaning_common_area_supplement_qar": 0.6,
+      "laundry_per_kg_qar": 1.2,
+      "laundry_dry_cleaning_per_item_qar": 15.0,
+      "laundry_linen_per_bed_per_month_qar": 85.0,
+      "pest_control_quarterly_all_camps_qar": 450000,
+      "pest_control_reactive_per_visit_qar": 3500,
+      "waste_mgmt_per_month_all_camps_qar": 375000,
+      "waste_hazardous_per_kg_qar": 12.0
+    },
+    "escalation": "Annual review",
+    "minimum_volumes": {},
+    "notes": "Pest and waste billed quarterly for pest, monthly for waste",
+    "_source": "fallback (hardcoded) \u2014 replace by running consolidate.py"
+  }
+}

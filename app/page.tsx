@@ -1,101 +1,160 @@
-import Image from "next/image";
+"use client";
+import { useEffect, useState, useMemo } from "react";
+import { AppData, loadData, attachForecast } from "./lib/data";
+import { SliderState, DEFAULT_SLIDERS, ForecastResult, TreeNode } from "./lib/types";
+import { computeForecast, totalByYear } from "./lib/recalc";
+import CostTree from "./components/CostTree";
+import ForecastChart from "./components/ForecastChart";
+import SliderPanel from "./components/SliderPanel";
+import CommentaryPanel from "./components/CommentaryPanel";
+import BenchmarkTable from "./components/BenchmarkTable";
 
 export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="https://nextjs.org/icons/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+  const [data, setData] = useState<AppData | null>(null);
+  const [sliders, setSliders] = useState<SliderState>(DEFAULT_SLIDERS);
+  const [selectedNode, setSelectedNode] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="https://nextjs.org/icons/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  useEffect(() => {
+    loadData()
+      .then(setData)
+      .catch((e) => setError(String(e)));
+  }, []);
+
+  const forecast: ForecastResult = useMemo(() => {
+    if (!data) return {};
+    return computeForecast(data.actuals, data.drivers, sliders);
+  }, [data, sliders]);
+
+  const treeWithForecast: TreeNode | null = useMemo(() => {
+    if (!data) return null;
+    const flaggedPaths = new Set(data.commentary.map((c) => c.node));
+    return attachForecast(data.tree, forecast, flaggedPaths);
+  }, [data, forecast]);
+
+  const totals = useMemo(() => {
+    if (!data) return [];
+    return totalByYear(data.actuals, forecast);
+  }, [data, forecast]);
+
+  const total2025 = totals.find((r) => r.year === 2025)?.actual ?? 0;
+  const total2030 = totals.find((r) => r.year === 2030)?.forecast ?? 0;
+  const prizeTotal = data
+    ? data.commentary.reduce((s, c) => s + c.size_of_prize_qar, 0)
+    : 0;
+
+  if (error) {
+    return (
+      <div className="min-h-screen bg-gray-900 flex items-center justify-center text-red-400">
+        Error loading data: {error}
+      </div>
+    );
+  }
+
+  if (!data || !treeWithForecast) {
+    return (
+      <div className="min-h-screen bg-gray-900 flex items-center justify-center text-gray-500">
+        Loading…
+      </div>
+    );
+  }
+
+  return (
+    <div className="min-h-screen bg-gray-900 text-gray-100">
+      {/* Header */}
+      <header className="border-b border-gray-700 px-6 py-4">
+        <div className="max-w-7xl mx-auto flex items-center justify-between">
+          <div>
+            <h1 className="text-lg font-semibold text-white">
+              Camp Cost Driver-Based Budget
+            </h1>
+            <p className="text-xs text-gray-400 mt-0.5">
+              Qatar operations · QAR · 2021A–2025A + 2026F–2030F · Housing + Catering + Camp Services
+            </p>
+          </div>
+          <div className="flex items-center gap-6 text-sm">
+            <div className="text-right">
+              <div className="text-gray-400 text-xs">2025 Actual</div>
+              <div className="font-mono text-white">
+                QAR {(total2025 / 1e6).toFixed(1)}M
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-gray-400 text-xs">2030 Forecast</div>
+              <div className="font-mono text-blue-400">
+                QAR {(total2030 / 1e6).toFixed(1)}M
+              </div>
+            </div>
+            <div className="text-right">
+              <div className="text-gray-400 text-xs">Indicative prize</div>
+              <div className="font-mono text-green-400">
+                QAR {(prizeTotal / 1e6).toFixed(1)}M/yr
+              </div>
+            </div>
+          </div>
         </div>
+      </header>
+
+      <main className="max-w-7xl mx-auto px-6 py-6 space-y-6">
+        {/* Disclaimer */}
+        <div className="bg-yellow-900/20 border border-yellow-700/40 rounded-lg px-4 py-2 text-xs text-yellow-300">
+          <strong>Portfolio demo.</strong> All data is synthetic. Forecast is
+          driver-based with deterministic arithmetic — no AI model call at runtime.
+          Commentary is AI-drafted; human review required before management use.
+        </div>
+
+        {/* Main grid */}
+        <div className="grid grid-cols-12 gap-5">
+          {/* Tree — left */}
+          <div className="col-span-4">
+            <CostTree
+              tree={treeWithForecast}
+              selectedPath={selectedNode}
+              onSelect={setSelectedNode}
+            />
+          </div>
+
+          {/* Chart + Commentary — right */}
+          <div className="col-span-8 space-y-5">
+            <div className="bg-gray-800 rounded-xl p-5">
+              <h3 className="text-sm font-semibold text-gray-200 uppercase tracking-wider mb-4">
+                {selectedNode && selectedNode !== "Camp Cost"
+                  ? selectedNode.split(" > ").slice(-1)[0]
+                  : "Total Camp Cost"}{" "}
+                — Actuals + Forecast
+              </h3>
+              <ForecastChart
+                actuals={data.actuals}
+                forecast={forecast}
+                selectedNode={selectedNode}
+              />
+            </div>
+            <CommentaryPanel
+              commentary={data.commentary}
+              selectedNode={selectedNode}
+            />
+          </div>
+        </div>
+
+        {/* Controls + Benchmark */}
+        <div className="grid grid-cols-12 gap-5">
+          <div className="col-span-4">
+            <SliderPanel sliders={sliders} onChange={setSliders} />
+          </div>
+          <div className="col-span-8">
+            <BenchmarkTable
+              commentary={data.commentary}
+              onSelect={setSelectedNode}
+            />
+          </div>
+        </div>
+
+        {/* Footer */}
+        <footer className="text-xs text-gray-600 border-t border-gray-800 pt-4 text-center">
+          Data as at 2025A · Driver-based forecast · Synthetic data for portfolio demonstration ·
+          AI consolidation layer (Claude Opus/Sonnet) + deterministic recalc (TypeScript) + human review
+        </footer>
       </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="https://nextjs.org/icons/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
   );
 }

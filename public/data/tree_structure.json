@@ -1,0 +1,571 @@
+{
+  "root": {
+    "name": "Camp Cost",
+    "path": "Camp Cost",
+    "is_leaf": false,
+    "actuals": {
+      "2021": 96911100,
+      "2022": 99759700,
+      "2023": 102750700,
+      "2024": 109678000,
+      "2025": 113159400
+    },
+    "children": [
+      {
+        "name": "Housing",
+        "path": "Camp Cost > Housing",
+        "is_leaf": false,
+        "actuals": {
+          "2021": 42205100,
+          "2022": 43589000,
+          "2023": 44578600,
+          "2024": 48987200,
+          "2025": 49224700
+        },
+        "children": [
+          {
+            "name": "Camp A",
+            "path": "Camp Cost > Housing > Camp A",
+            "is_leaf": false,
+            "actuals": {
+              "2021": 5269400,
+              "2022": 5472100,
+              "2023": 5607200,
+              "2024": 5876800,
+              "2025": 6174500
+            },
+            "children": [
+              {
+                "name": "Rent/Lease",
+                "path": "Camp Cost > Housing > Camp A > Rent/Lease",
+                "is_leaf": true,
+                "actuals": {
+                  "2021": 4597800,
+                  "2022": 4778500,
+                  "2023": 4891000,
+                  "2024": 5126700,
+                  "2025": 5382200
+                },
+                "children": []
+              },
+              {
+                "name": "Utilities",
+                "path": "Camp Cost > Housing > Camp A > Utilities",
+                "is_leaf": true,
+                "actuals": {
+                  "2021": 358100,
+                  "2022": 371700,
+                  "2023": 382300,
+                  "2024": 400500,
+                  "2025": 423000
+                },
+                "children": []
+              },
+              {
+                "name": "Maintenance",
+                "path": "Camp Cost > Housing > Camp A > Maintenance",
+                "is_leaf": false,
+                "actuals": {
+                  "2021": 313500,
+                  "2022": 321900,
+                  "2023": 333900,
+                  "2024": 349600,
+                  "2025": 369300
+                },
+                "children": [
+                  {
+                    "name": "AC",
+                    "path": "Camp Cost > Housing > Camp A > Maintenance > AC",
+                    "is_leaf": true,
+                    "actuals": {
+                      "2021": 167200,
+                      "2022": 171300,
+                      "2023": 178400,
+                      "2024": 187900,
+                      "2025": 196800
+                    },
+                    "children": []
+                  },
+                  {
+                    "name": "General",
+                    "path": "Camp Cost > Housing > Camp A > Maintenance > General",
+                    "is_leaf": true,
+                    "actuals": {
+                      "2021": 146300,
+                      "2022": 150600,
+                      "2023": 155500,
+                      "2024": 161700,
+                      "2025": 172500
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Camp B",
+            "path": "Camp Cost > Housing > Camp B",
+            "is_leaf": false,
+            "actuals": {
+              "2021": 26587000,
+              "2022": 27508600,
+              "2023": 28018200,
+              "2024": 29324600,
+              "2025": 30946600
+            },
+            "children": [
+              {
+                "name": "Rent/Lease",
+                "path": "Camp Cost > Housing > Camp B > Rent/Lease",
+                "is_leaf": true,
+                "actuals": {
+                  "2021": 25260900,
+                  "2022": 26143000,
+                  "2023": 26613900,
+                  "2024": 27848700,
+                  "2025": 29394300
+                },
+                "children": []
+              },
+              {
+                "name": "Utilities",
+                "path": "Camp Cost > Housing > Camp B > Utilities",
+                "is_leaf": true,
+                "actuals": {
+                  "2021": 779500,
+                  "2022": 803200,
+                  "2023": 828100,
+                  "2024": 873500,
+                  "2025": 913900
+                },
+                "children": []
+              },
+              {
+                "name": "Maintenance",
+                "path": "Camp Cost > Housing > Camp B > Maintenance",
+                "is_leaf": false,
+                "actuals": {
+                  "2021": 546600,
+                  "2022": 562400,
+                  "2023": 576200,
+                  "2024": 602400,
+                  "2025": 638400
+                },
+                "children": [
+                  {
+                    "name": "AC",
+                    "path": "Camp Cost > Housing > Camp B > Maintenance > AC",
+                    "is_leaf": true,
+                    "actuals": {
+                      "2021": 337400,
+                      "2022": 348000,
+                      "2023": 355500,
+                      "2024": 372300,
+                      "2025": 395600
+                    },
+                    "children": []
+                  },
+                  {
+                    "name": "General",
+                    "path": "Camp Cost > Housing > Camp B > Maintenance > General",
+                    "is_leaf": true,
+                    "actuals": {
+                      "2021": 209200,
+                      "2022": 214400,
+                      "2023": 220700,
+                      "2024": 230100,
+                      "2025": 242800
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Camp C",
+            "path": "Camp Cost > Housing > Camp C",
+            "is_leaf": false,
+            "actuals": {
+              "2021": 7656400,
+              "2022": 7842600,
+              "2023": 8105500,
+              "2024": 8481300,
+              "2025": 8963500
+            },
+            "children": [
+              {
+                "name": "Rent/Lease",
+                "path": "Camp Cost > Housing > Camp C > Rent/Lease",
+                "is_leaf": true,
+                "actuals": {
+                  "2021": 6851000,
+                  "2022": 7014100,
+                  "2023": 7251500,
+                  "2024": 7585800,
+                  "2025": 8026000
+                },
+                "children": []
+              },
+              {
+                "name": "Utilities",
+                "path": "Camp Cost > Housing > Camp C > Utilities",
+                "is_leaf": true,
+                "actuals": {
+                  "2021": 432000,
+                  "2022": 445600,
+                  "2023": 460000,
+                  "2024": 480300,
+                  "2025": 503400
+                },
+                "children": []
+              },
+              {
+                "name": "Maintenance",
+                "path": "Camp Cost > Housing > Camp C > Maintenance",
+                "is_leaf": false,
+                "actuals": {
+                  "2021": 373400,
+                  "2022": 382900,
+                  "2023": 394000,
+                  "2024": 415200,
+                  "2025": 434100
+                },
+                "children": [
+                  {
+                    "name": "AC",
+                    "path": "Camp Cost > Housing > Camp C > Maintenance > AC",
+                    "is_leaf": true,
+                    "actuals": {
+                      "2021": 220300,
+                      "2022": 226700,
+                      "2023": 232400,
+                      "2024": 247000,
+                      "2025": 256700
+                    },
+                    "children": []
+                  },
+                  {
+                    "name": "General",
+                    "path": "Camp Cost > Housing > Camp C > Maintenance > General",
+                    "is_leaf": true,
+                    "actuals": {
+                      "2021": 153100,
+                      "2022": 156200,
+                      "2023": 161600,
+                      "2024": 168200,
+                      "2025": 177400
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "name": "Camp D",
+            "path": "Camp Cost > Housing > Camp D",
+            "is_leaf": false,
+            "actuals": {
+              "2021": 2692300,
+              "2022": 2765700,
+              "2023": 2847700,
+              "2024": 5304500,
+              "2025": 3140100
+            },
+            "children": [
+              {
+                "name": "Rent/Lease",
+                "path": "Camp Cost > Housing > Camp D > Rent/Lease",
+                "is_leaf": true,
+                "actuals": {
+                  "2021": 2282700,
+                  "2022": 2341900,
+                  "2023": 2412100,
+                  "2024": 4848900,
+                  "2025": 2663600
+                },
+                "children": []
+              },
+              {
+                "name": "Utilities",
+                "path": "Camp Cost > Housing > Camp D > Utilities",
+                "is_leaf": true,
+                "actuals": {
+                  "2021": 215900,
+                  "2022": 224100,
+                  "2023": 229300,
+                  "2024": 240000,
+                  "2025": 252600
+                },
+                "children": []
+              },
+              {
+                "name": "Maintenance",
+                "path": "Camp Cost > Housing > Camp D > Maintenance",
+                "is_leaf": false,
+                "actuals": {
+                  "2021": 193700,
+                  "2022": 199700,
+                  "2023": 206300,
+                  "2024": 215600,
+                  "2025": 223900
+                },
+                "children": [
+                  {
+                    "name": "AC",
+                    "path": "Camp Cost > Housing > Camp D > Maintenance > AC",
+                    "is_leaf": true,
+                    "actuals": {
+                      "2021": 109700,
+                      "2022": 113600,
+                      "2023": 117400,
+                      "2024": 123600,
+                      "2025": 127300
+                    },
+                    "children": []
+                  },
+                  {
+                    "name": "General",
+                    "path": "Camp Cost > Housing > Camp D > Maintenance > General",
+                    "is_leaf": true,
+                    "actuals": {
+                      "2021": 84000,
+                      "2022": 86100,
+                      "2023": 88900,
+                      "2024": 92000,
+                      "2025": 96600
+                    },
+                    "children": []
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Catering",
+        "path": "Camp Cost > Catering",
+        "is_leaf": false,
+        "actuals": {
+          "2021": 36641200,
+          "2022": 37641200,
+          "2023": 39033700,
+          "2024": 40624500,
+          "2025": 42830600
+        },
+        "children": [
+          {
+            "name": "Camp A",
+            "path": "Camp Cost > Catering > Camp A",
+            "is_leaf": false,
+            "actuals": {
+              "2021": 5604500,
+              "2022": 5785500,
+              "2023": 5971900,
+              "2024": 6247900,
+              "2025": 6557000
+            },
+            "children": [
+              {
+                "name": "Executive Dining",
+                "path": "Camp Cost > Catering > Camp A > Executive Dining",
+                "is_leaf": true,
+                "actuals": {
+                  "2021": 1183100,
+                  "2022": 1221600,
+                  "2023": 1261600,
+                  "2024": 1324700,
+                  "2025": 1394900
+                },
+                "children": []
+              },
+              {
+                "name": "Staff Meals",
+                "path": "Camp Cost > Catering > Camp A > Staff Meals",
+                "is_leaf": true,
+                "actuals": {
+                  "2021": 4421400,
+                  "2022": 4563900,
+                  "2023": 4710300,
+                  "2024": 4923200,
+                  "2025": 5162100
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Camp B",
+            "path": "Camp Cost > Catering > Camp B",
+            "is_leaf": false,
+            "actuals": {
+              "2021": 14827300,
+              "2022": 15093500,
+              "2023": 15711500,
+              "2024": 16315100,
+              "2025": 17294000
+            },
+            "children": [
+              {
+                "name": "Staff Meals",
+                "path": "Camp Cost > Catering > Camp B > Staff Meals",
+                "is_leaf": true,
+                "actuals": {
+                  "2021": 14827300,
+                  "2022": 15093500,
+                  "2023": 15711500,
+                  "2024": 16315100,
+                  "2025": 17294000
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Camp C",
+            "path": "Camp Cost > Catering > Camp C",
+            "is_leaf": false,
+            "actuals": {
+              "2021": 12185500,
+              "2022": 12600500,
+              "2023": 13049000,
+              "2024": 13549300,
+              "2025": 14206900
+            },
+            "children": [
+              {
+                "name": "Standard Meals",
+                "path": "Camp Cost > Catering > Camp C > Standard Meals",
+                "is_leaf": true,
+                "actuals": {
+                  "2021": 12185500,
+                  "2022": 12600500,
+                  "2023": 13049000,
+                  "2024": 13549300,
+                  "2025": 14206900
+                },
+                "children": []
+              }
+            ]
+          },
+          {
+            "name": "Camp D",
+            "path": "Camp Cost > Catering > Camp D",
+            "is_leaf": false,
+            "actuals": {
+              "2021": 4023900,
+              "2022": 4161700,
+              "2023": 4301300,
+              "2024": 4512200,
+              "2025": 4772700
+            },
+            "children": [
+              {
+                "name": "Standard Meals",
+                "path": "Camp Cost > Catering > Camp D > Standard Meals",
+                "is_leaf": true,
+                "actuals": {
+                  "2021": 4023900,
+                  "2022": 4161700,
+                  "2023": 4301300,
+                  "2024": 4512200,
+                  "2025": 4772700
+                },
+                "children": []
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Camp Services",
+        "path": "Camp Cost > Camp Services",
+        "is_leaf": false,
+        "actuals": {
+          "2021": 18064800,
+          "2022": 18529500,
+          "2023": 19138400,
+          "2024": 20066300,
+          "2025": 21104100
+        },
+        "children": [
+          {
+            "name": "Security",
+            "path": "Camp Cost > Camp Services > Security",
+            "is_leaf": true,
+            "actuals": {
+              "2021": 7535400,
+              "2022": 7717000,
+              "2023": 7973500,
+              "2024": 8362000,
+              "2025": 8809800
+            },
+            "children": []
+          },
+          {
+            "name": "Cleaning",
+            "path": "Camp Cost > Camp Services > Cleaning",
+            "is_leaf": true,
+            "actuals": {
+              "2021": 4188300,
+              "2022": 4330200,
+              "2023": 4480800,
+              "2024": 4672600,
+              "2025": 4907500
+            },
+            "children": []
+          },
+          {
+            "name": "Laundry",
+            "path": "Camp Cost > Camp Services > Laundry",
+            "is_leaf": true,
+            "actuals": {
+              "2021": 3008200,
+              "2022": 3075900,
+              "2023": 3177900,
+              "2024": 3333400,
+              "2025": 3529100
+            },
+            "children": []
+          },
+          {
+            "name": "Pest Control",
+            "path": "Camp Cost > Camp Services > Pest Control",
+            "is_leaf": true,
+            "actuals": {
+              "2021": 1824500,
+              "2022": 1861100,
+              "2023": 1915100,
+              "2024": 2026000,
+              "2025": 2107900
+            },
+            "children": []
+          },
+          {
+            "name": "Waste Management",
+            "path": "Camp Cost > Camp Services > Waste Management",
+            "is_leaf": true,
+            "actuals": {
+              "2021": 1508400,
+              "2022": 1545300,
+              "2023": 1591100,
+              "2024": 1672300,
+              "2025": 1749800
+            },
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "years": [
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+  ]
+}
