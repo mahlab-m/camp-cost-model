@@ -66,14 +66,17 @@ export default function SliderPanel({ sliders, onChange }: Props) {
       </div>
 
       <Slider
-        label="Months of 2025 actuals"
+        label="How many months of 2025 data do we have?"
         value={sliders.monthsActuals}
         min={1}
         max={12}
         step={1}
-        format={(v) => v === 12 ? "12 (full year)" : `${v}mo — 2025E`}
+        format={(v) => v === 12 ? '12 — full year confirmed' : `${v} months — 2025 is an estimate`}
         onChange={(v) => set("monthsActuals", v)}
-        note={isPartialYear ? `2025 showing estimate: ${sliders.monthsActuals}mo confirmed + ${12 - sliders.monthsActuals}mo driver-projected` : undefined}
+        note={isPartialYear
+          ? `2025 is an estimate: ${sliders.monthsActuals} months of confirmed data + ${12 - sliders.monthsActuals} months projected from contract rates`
+          : "Set below 12 to simulate a mid-year view — 2025 becomes a part-year estimate"
+        }
       />
 
       <div className="border-t border-gray-700" />

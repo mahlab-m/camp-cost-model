@@ -88,11 +88,11 @@ const TREE: TreeItem[] = [
 
 // Layout constants
 const ROOT_X = 20;
-const ROOT_Y = 280;
-const COL_W = 160;
-const ROW_H = 28;
-const NODE_W = 138;
-const NODE_H = 22;
+const ROOT_Y = 330;
+const COL_W = 175;
+const ROW_H = 36;
+const NODE_W = 148;
+const NODE_H = 26;
 const R = 4;
 
 interface LayoutNode {
@@ -190,7 +190,7 @@ function CostTreeSVG() {
     <svg
       viewBox={`0 0 ${svgW} ${svgH}`}
       width="100%"
-      style={{ maxHeight: 560 }}
+      style={{ maxHeight: 740 }}
       xmlns="http://www.w3.org/2000/svg"
     >
       {/* Connector lines */}
@@ -308,8 +308,8 @@ export default function ReadmeTab() {
         </h2>
         <p className="text-sm text-gray-400 leading-relaxed max-w-3xl">
           AI-assisted consolidation that turns weeks of messy ERP exports and contract PDFs
-          into a clean, audit-trailed driver tree — with a contract-aware, scenario-based
-          forecast on top to prove the payoff.
+          into a clean, audit-trailed cost tree — with a five-year scenario forecast to show
+          exactly what switching to lower-priced suppliers at each contract renewal would save.
         </p>
       </div>
 
@@ -401,7 +401,7 @@ export default function ReadmeTab() {
           </li>
           <li className="flex gap-3">
             <span className="text-blue-400 shrink-0">②</span>
-            <span><strong className="text-gray-200">Scenario toggle</strong> switches between Base (contract rates as written), Optimised (re-tender flagged nodes at RFQ rate at contract renewal), and Stressed (escalation at cap + accommodation spike). Base is always on; the others overlay as dashed lines.</span>
+            <span><strong className="text-gray-200">Scenario toggle</strong> switches between Base (costs as agreed in current contracts), Optimised (switch to lower-priced supplier quotes when contracts renew — shows the savings as a step down in the line), and Stressed (costs rise faster, with a housing spike at renewal). Base is always on; the others overlay as dashed lines.</span>
           </li>
           <li className="flex gap-3">
             <span className="text-blue-400 shrink-0">③</span>
@@ -409,11 +409,11 @@ export default function ReadmeTab() {
           </li>
           <li className="flex gap-3">
             <span className="text-blue-400 shrink-0">④</span>
-            <span><strong className="text-gray-200">Months of actuals</strong> slider simulates a mid-year view — 2025 switches from &quot;A&quot; (confirmed) to &quot;E&quot; (estimated: YTD actuals + driver-projected remainder).</span>
+            <span><strong className="text-gray-200">Months of actuals</strong> simulates working with a part-year dataset. Set it to 6, for example, to see what the dashboard looks like in June — 2025 flips from confirmed actuals to an estimate (six months of real data, plus the remaining six months projected from contract rates and volumes).</span>
           </li>
           <li className="flex gap-3">
             <span className="text-blue-400 shrink-0">⑤</span>
-            <span><strong className="text-gray-200">Benchmark table</strong> lists every node where the incumbent rate exceeds the RFQ quote. The prize column shows the annual saving at current volume if the rate were re-priced. This is the same saving that appears as the gap between Base and Optimised forecast lines.</span>
+            <span><strong className="text-gray-200">Cost flags table</strong> lists every area where we are paying above what a competing supplier quoted. The annual savings column shows how much we would save per year at current volumes if we switched — this is the same gap you see between the Base and Optimised forecast lines.</span>
           </li>
         </ul>
       </div>

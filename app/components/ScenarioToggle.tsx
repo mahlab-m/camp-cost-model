@@ -10,19 +10,19 @@ const SCENARIOS: { id: Scenario; label: string; desc: string; color: string }[] 
   {
     id: "base",
     label: "Base",
-    desc: "Contract rates + clause escalation",
+    desc: "Current contract rates, rising each year as agreed",
     color: "blue",
   },
   {
     id: "optimised",
     label: "Optimised",
-    desc: "Re-tender flagged nodes at RFQ rate at renewal",
+    desc: "Switch to lower-priced supplier quotes when contracts come up for renewal",
     color: "green",
   },
   {
     id: "stressed",
     label: "Stressed",
-    desc: "Escalation at cap + accommodation spike at renewal",
+    desc: "Costs rise faster than expected, with a bigger housing spike at renewal",
     color: "red",
   },
 ];
@@ -76,7 +76,7 @@ export default function ScenarioToggle({ active, onChange }: Props) {
         })}
       </div>
       <div className="text-xs text-gray-600 pt-1 border-t border-gray-700">
-        Renewal: Catering 2026 · Accommodation 2027
+        Contracts renew: Catering 2026 · Housing 2027
       </div>
     </div>
   );

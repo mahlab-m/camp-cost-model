@@ -31,7 +31,7 @@ export default function Home() {
   const [activeScenarios, setActiveScenarios] = useState<Set<Scenario>>(
     new Set<Scenario>(["base"])
   );
-  const [tab, setTab] = useState<Tab>("dashboard");
+  const [tab, setTab] = useState<Tab>("readme");
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -113,7 +113,7 @@ export default function Home() {
               Camp Cost Driver-Based Budget
             </h1>
             <p className="text-xs text-gray-400 mt-0.5">
-              Qatar operations · QAR · 2021A–{isPartial ? "2025E" : "2025A"} + 2026F–2030F · Housing + Catering + Camp Services
+              Operations department · 2021–{isPartial ? "2025 estimate" : "2025 actuals"} vs 2026–2030 forecast · Housing · Catering · Camp Services
             </p>
           </div>
           <div className="flex items-center gap-6 text-sm">
@@ -130,7 +130,7 @@ export default function Home() {
               </div>
             </div>
             <div className="text-right">
-              <div className="text-gray-400 text-xs">Indicative prize</div>
+              <div className="text-gray-400 text-xs">Savings opportunity</div>
               <div className="font-mono text-green-400">
                 QAR {(prizeTotal / 1e6).toFixed(1)}M/yr
               </div>
@@ -142,7 +142,7 @@ export default function Home() {
       {/* Tab nav */}
       <div className="border-b border-gray-700 px-6">
         <div className="max-w-7xl mx-auto flex gap-0">
-          {(["dashboard", "readme"] as Tab[]).map((t) => (
+          {(["readme", "dashboard"] as Tab[]).map((t) => (
             <button
               key={t}
               onClick={() => setTab(t)}

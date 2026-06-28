@@ -17,17 +17,17 @@ export default function BenchmarkTable({ commentary, onSelect }: Props) {
   return (
     <div className="bg-gray-800 rounded-xl p-5">
       <h3 className="text-sm font-semibold text-gray-200 uppercase tracking-wider mb-4">
-        Flagged Nodes — Rate vs RFQ
+        Cost flags — where we are paying above market
       </h3>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
             <tr className="text-gray-400 border-b border-gray-700 text-left">
               <th className="pb-2 pr-4 font-medium">Node</th>
-              <th className="pb-2 pr-4 font-medium text-right">Incumbent</th>
+              <th className="pb-2 pr-4 font-medium text-right">Current rate</th>
               <th className="pb-2 pr-4 font-medium text-right">RFQ</th>
-              <th className="pb-2 pr-4 font-medium text-right">Premium</th>
-              <th className="pb-2 font-medium text-right">Prize</th>
+              <th className="pb-2 pr-4 font-medium text-right">% above quote</th>
+              <th className="pb-2 font-medium text-right">Annual savings</th>
             </tr>
           </thead>
           <tbody>
@@ -59,7 +59,7 @@ export default function BenchmarkTable({ commentary, onSelect }: Props) {
           <tfoot>
             <tr className="text-gray-200 font-semibold">
               <td colSpan={4} className="pt-3 text-right pr-4">
-                Total indicative prize
+                Total annual savings
               </td>
               <td className="pt-3 text-right font-mono">
                 QAR{" "}
@@ -73,7 +73,7 @@ export default function BenchmarkTable({ commentary, onSelect }: Props) {
         </table>
       </div>
       <p className="text-xs text-gray-500 mt-3">
-        Prize = volume × (incumbent rate − RFQ rate). Human review required before presenting to management.
+        Savings = annual volume × (current rate − market quote). Human review required before presenting to management.
       </p>
     </div>
   );

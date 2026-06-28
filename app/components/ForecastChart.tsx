@@ -35,6 +35,22 @@ function fmtM(v: unknown) {
   return `QAR ${(n / 1_000_000).toFixed(1)}M`;
 }
 
+// Aggregate all nodes that are at or under a given path prefix (handles intermediate/parent nodes)
+function aggregateByPrefix(
+  prefix: string,
+  data: Record<string, Record<string, number>>
+): Record<string, number> {
+  const totals: Record<string, number> = {};
+  for (const [node, yearMap] of Object.entries(data)) {
+    if (node === prefix || node.startsWith(prefix + " > ")) {
+      for (const [yr, val] of Object.entries(yearMap)) {
+        totals[yr] = (totals[yr] ?? 0) + val;
+      }
+    }
+  }
+  return totals;
+}
+
 export default function ForecastChart({
   actuals,
   scenarios,
@@ -112,12 +128,26 @@ export default function ForecastChart({
     );
   }
 
-  // ── Single node view ──────────────────────────────────────────────────────
-  const nodeActuals = actuals[selectedNode] ?? {};
+  // ── Single node view (aggregates child nodes for intermediate/parent selections) ───
+  const nodeActuals = aggregateByPrefix(selectedNode, actuals);
+
+  // Aggregate estimate2025 across all child nodes
+  const nodeEstimate2025 = estimate2025
+    ? Object.entries(estimate2025)
+        .filter(([n]) => n === selectedNode || n.startsWith(selectedNode + " > "))
+        .reduce((s, [, v]) => s + v, 0)
+    : undefined;
+
+  // Aggregate scenario forecasts for this prefix
+  const nodeScenarios: Record<string, Record<string, number>> = {};
+  Array.from(activeScenarios).forEach((sc) => {
+    nodeScenarios[sc] = aggregateByPrefix(selectedNode, scenarios[sc]);
+  });
+
   const allYears = Array.from(
     new Set([
       ...Object.keys(nodeActuals),
-      ...Object.keys(scenarios.base[selectedNode] ?? {}),
+      ...Object.keys(nodeScenarios["base"] ?? {}),
     ])
   )
     .map(Number)
@@ -127,13 +157,13 @@ export default function ForecastChart({
     const row: Record<string, number | string> = { year: yr };
     const isActualYear = yr <= 2025;
     if (isActualYear) {
-      const val = yr === 2025 && estimate2025
-        ? estimate2025[selectedNode]
+      const val = yr === 2025 && nodeEstimate2025 !== undefined
+        ? nodeEstimate2025
         : nodeActuals[String(yr)];
       if (val !== undefined) row["actual"] = val;
     } else {
       Array.from(activeScenarios).forEach((sc) => {
-        const val = scenarios[sc]?.[selectedNode]?.[String(yr)];
+        const val = nodeScenarios[sc]?.[String(yr)];
         if (val !== undefined) row[sc] = val;
       });
     }
