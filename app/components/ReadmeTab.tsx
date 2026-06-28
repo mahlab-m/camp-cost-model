@@ -86,13 +86,13 @@ const TREE: TreeItem[] = [
   },
 ];
 
-// Layout constants
-const ROOT_X = 20;
-const ROOT_Y = 330;
-const COL_W = 175;
-const ROW_H = 36;
-const NODE_W = 148;
-const NODE_H = 26;
+// Layout constants — wider columns, full container width
+const ROOT_X = 24;
+const ROOT_Y = 680;  // vertically centred on the tree's l1 range
+const COL_W = 230;
+const ROW_H = 40;
+const NODE_W = 185;
+const NODE_H = 28;
 const R = 4;
 
 interface LayoutNode {
@@ -190,7 +190,7 @@ function CostTreeSVG() {
     <svg
       viewBox={`0 0 ${svgW} ${svgH}`}
       width="100%"
-      style={{ maxHeight: 740 }}
+      style={{ width: "100%", height: "auto" }}
       xmlns="http://www.w3.org/2000/svg"
     >
       {/* Connector lines */}
@@ -259,13 +259,13 @@ function CostTreeSVG() {
         );
       })}
 
-      {/* Legend */}
-      <g transform={`translate(${svgW - 180}, ${svgH - 36})`}>
-        <rect x={0} y={0} width={170} height={28} rx={4} fill="#111827" stroke="#374151" />
-        <rect x={8} y={8} width={12} height={12} rx={2} fill="#92400e" stroke="#f59e0b" />
-        <text x={26} y={18} fontSize={9} fill="#9ca3af">⚑ Rate above RFQ benchmark</text>
-        <rect x={100} y={8} width={12} height={12} rx={2} fill="#1e3a5f" stroke="#3b82f6" />
-        <text x={118} y={18} fontSize={9} fill="#9ca3af">Category</text>
+      {/* Legend — two rows to avoid overlap */}
+      <g transform={`translate(${svgW - 210}, ${svgH - 56})`}>
+        <rect x={0} y={0} width={200} height={48} rx={4} fill="#111827" stroke="#374151" />
+        <rect x={10} y={9} width={13} height={13} rx={2} fill="#92400e" stroke="#f59e0b" />
+        <text x={29} y={19} fontSize={10} fill="#9ca3af">⚑ Rate above market quote</text>
+        <rect x={10} y={28} width={13} height={13} rx={2} fill="#1e3a5f" stroke="#3b82f6" />
+        <text x={29} y={38} fontSize={10} fill="#9ca3af">Category / sub-category</text>
       </g>
     </svg>
   );
