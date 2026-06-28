@@ -83,10 +83,10 @@ export default function CostTree({ tree, selectedPath, onSelect }: TreePanelProp
         <h3 className="text-sm font-semibold text-gray-200 uppercase tracking-wider">
           Cost Tree
         </h3>
-        <span className="text-xs text-gray-500">2025A → 2030F</span>
+        <span className="text-xs text-gray-500">2025 actuals → 2030 forecast</span>
       </div>
       <NodeRow node={tree} selectedPath={selectedPath} onSelect={onSelect} depth={0} />
-      <p className="text-xs text-gray-600 mt-4 px-2">⚑ = rate above RFQ benchmark</p>
+      <p className="text-xs text-gray-600 mt-4 px-2">⚑ = paying above market quote</p>
     </div>
   );
 }

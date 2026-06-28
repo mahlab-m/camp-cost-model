@@ -195,7 +195,7 @@ export default function ForecastChart({
 
           <Line
             dataKey="actual"
-            name={`${label} (historical)`}
+            name="Historical (2021–2025)"
             stroke="#9ca3af"
             strokeWidth={2}
             dot={{ r: 3 }}
@@ -207,7 +207,7 @@ export default function ForecastChart({
               <Line
                 key={sc}
                 dataKey={sc}
-                name={`${label} (${s.label})`}
+                name={s.label}
                 stroke={s.color}
                 strokeWidth={2}
                 strokeDasharray={sc === "base" ? undefined : s.dash}
