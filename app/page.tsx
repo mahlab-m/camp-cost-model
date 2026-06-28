@@ -116,22 +116,22 @@ export default function Home() {
               Operations department · 2021–{isPartial ? "2025 estimate" : "2025 actuals"} vs 2026–2030 forecast · Housing · Catering · Camp Services
             </p>
           </div>
-          <div className="flex items-center gap-6 text-sm">
+          <div className="flex items-center gap-8 text-sm">
             <div className="text-right">
-              <div className="text-gray-400 text-xs">{isPartial ? "2025 Estimate" : "2025 Actual"}</div>
-              <div className="font-mono text-white">
+              <div className="text-xs text-gray-500 mb-0.5 whitespace-nowrap">{isPartial ? "2025 Estimate" : "2025 Actual"}</div>
+              <div className="font-mono text-base font-semibold text-white whitespace-nowrap">
                 QAR {(total2025 / 1e6).toFixed(1)}M
               </div>
             </div>
             <div className="text-right">
-              <div className="text-gray-400 text-xs">2030 Base Forecast</div>
-              <div className="font-mono text-blue-400">
+              <div className="text-xs text-gray-500 mb-0.5 whitespace-nowrap">2030 Forecast</div>
+              <div className="font-mono text-base font-semibold text-blue-400 whitespace-nowrap">
                 QAR {(total2030 / 1e6).toFixed(1)}M
               </div>
             </div>
             <div className="text-right">
-              <div className="text-gray-400 text-xs">Savings opportunity</div>
-              <div className="font-mono text-green-400">
+              <div className="text-xs text-gray-500 mb-0.5 whitespace-nowrap">Savings opportunity</div>
+              <div className="font-mono text-base font-semibold text-green-400 whitespace-nowrap">
                 QAR {(prizeTotal / 1e6).toFixed(1)}M/yr
               </div>
             </div>
@@ -165,10 +165,11 @@ export default function Home() {
       {tab === "dashboard" && (
         <main className="max-w-7xl mx-auto px-6 py-6 space-y-6">
           {/* Disclaimer */}
-          <div className="bg-yellow-900/20 border border-yellow-700/40 rounded-lg px-4 py-2 text-xs text-yellow-300">
-            <strong>Portfolio demo.</strong> All data is synthetic. Forecast is
-            driver-based with deterministic arithmetic — no AI model call at runtime.
-            Commentary is AI-drafted; human review required before management use.
+          <div className="bg-gray-800/60 border border-gray-700 rounded-lg px-4 py-2.5 text-xs text-gray-400 flex items-center gap-2">
+            <span className="text-blue-400 shrink-0">ⓘ</span>
+            <span>
+              <strong className="text-gray-300">Portfolio demo.</strong> All data is synthetic. Forecast uses deterministic arithmetic — no AI model call at runtime. Commentary is AI-drafted; human review required before management use.
+            </span>
           </div>
 
           {/* Main grid */}

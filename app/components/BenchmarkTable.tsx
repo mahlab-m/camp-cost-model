@@ -23,11 +23,11 @@ export default function BenchmarkTable({ commentary, onSelect }: Props) {
         <table className="w-full text-sm">
           <thead>
             <tr className="text-gray-400 border-b border-gray-700 text-left">
-              <th className="pb-2 pr-4 font-medium">Node</th>
-              <th className="pb-2 pr-4 font-medium text-right">Current rate</th>
-              <th className="pb-2 pr-4 font-medium text-right">RFQ</th>
-              <th className="pb-2 pr-4 font-medium text-right">% above quote</th>
-              <th className="pb-2 font-medium text-right">Annual savings</th>
+              <th className="pb-2 pr-4 font-medium w-1/3">Node</th>
+              <th className="pb-2 pr-4 font-medium text-right whitespace-nowrap">Current rate</th>
+              <th className="pb-2 pr-4 font-medium text-right whitespace-nowrap">Market quote</th>
+              <th className="pb-2 pr-4 font-medium text-right whitespace-nowrap">% above</th>
+              <th className="pb-2 font-medium text-right whitespace-nowrap">Annual saving</th>
             </tr>
           </thead>
           <tbody>

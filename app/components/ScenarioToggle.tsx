@@ -10,19 +10,19 @@ const SCENARIOS: { id: Scenario; label: string; desc: string; color: string }[] 
   {
     id: "base",
     label: "Base",
-    desc: "Current contract rates, rising each year as agreed",
+    desc: "Current contract rates, rising as agreed",
     color: "blue",
   },
   {
     id: "optimised",
     label: "Optimised",
-    desc: "Switch to lower-priced supplier quotes when contracts come up for renewal",
+    desc: "Switch to cheaper quotes at each contract renewal",
     color: "green",
   },
   {
     id: "stressed",
     label: "Stressed",
-    desc: "Costs rise faster than expected, with a bigger housing spike at renewal",
+    desc: "Faster cost rises, housing spikes at renewal",
     color: "red",
   },
 ];

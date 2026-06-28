@@ -240,11 +240,13 @@ function ArchCard({
     <div className={`bg-gray-800 rounded-xl p-5 border-l-4 ${color}`}>
       <div className="text-xs text-gray-500 mb-1">{step}</div>
       <div className="text-sm font-semibold text-white mb-2">{title}</div>
-      {lines.map((l, i) => (
-        <p key={i} className="text-xs text-gray-400 leading-relaxed">
-          {l}
-        </p>
-      ))}
+      <div className="space-y-2">
+        {lines.map((l, i) => (
+          <p key={i} className="text-xs text-gray-400 leading-relaxed">
+            {l}
+          </p>
+        ))}
+      </div>
     </div>
   );
 }
