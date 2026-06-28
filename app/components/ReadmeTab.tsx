@@ -2,18 +2,7 @@
 
 // ── Static SVG cost tree ───────────────────────────────────────────────────────
 // MECE consulting framework style: left-to-right branches
-// Flagged nodes shown in amber
-
-const FLAGGED = new Set([
-  "Camp B Rent/Lease",
-  "Camp C Rent/Lease",
-  "Camp D Rent/Lease",
-  "Executive Dining",
-  "Camp A Staff Meals",
-  "Camp B Staff Meals",
-  "Camp C Standard Meals",
-  "Camp D Standard Meals",
-]);
+// Pure structural diagram — no benchmark flags (those live on the Dashboard)
 
 interface TreeItem {
   label: string;
@@ -99,7 +88,6 @@ interface LayoutNode {
   label: string;
   x: number;
   y: number;
-  flagged: boolean;
   parentX?: number;
   parentY?: number;
 }
@@ -107,14 +95,12 @@ interface LayoutNode {
 function buildLayout(): LayoutNode[] {
   const nodes: LayoutNode[] = [];
 
-  // Root
-  nodes.push({ label: "Camp Cost", x: ROOT_X, y: ROOT_Y, flagged: false });
+  nodes.push({ label: "Camp Cost", x: ROOT_X, y: ROOT_Y });
 
   let globalY = 40;
 
   TREE.forEach((l1) => {
     const l1Children = l1.children ?? [];
-    // Count total leaves under l1
     const leafCount = l1Children.reduce(
       (s, l2) => s + (l2.children ? l2.children.length : 1),
       0
@@ -126,7 +112,6 @@ function buildLayout(): LayoutNode[] {
       label: l1.label,
       x: ROOT_X + COL_W,
       y: l1Y,
-      flagged: false,
       parentX: ROOT_X + NODE_W,
       parentY: ROOT_Y + NODE_H / 2,
     });
@@ -144,7 +129,6 @@ function buildLayout(): LayoutNode[] {
           label: l2.label,
           x: ROOT_X + COL_W * 2,
           y: l2CenterY,
-          flagged: false,
           parentX: ROOT_X + COL_W + NODE_W,
           parentY: l1Y + NODE_H / 2,
         });
@@ -154,7 +138,6 @@ function buildLayout(): LayoutNode[] {
             label: l3.label,
             x: ROOT_X + COL_W * 3,
             y: l2Y + idx * ROW_H,
-            flagged: FLAGGED.has(l3.label),
             parentX: ROOT_X + COL_W * 2 + NODE_W,
             parentY: l2CenterY + NODE_H / 2,
           });
@@ -162,12 +145,10 @@ function buildLayout(): LayoutNode[] {
 
         l2Y += l2Count * ROW_H;
       } else {
-        // Leaf at L2 level
         nodes.push({
           label: l2.label,
           x: ROOT_X + COL_W * 2,
           y: l2CenterY,
-          flagged: FLAGGED.has(l2.label),
           parentX: ROOT_X + COL_W + NODE_W,
           parentY: l1Y + NODE_H / 2,
         });
@@ -210,19 +191,10 @@ function CostTreeSVG() {
       {nodes.map((n, i) => {
         const isRoot = n.label === "Camp Cost";
         const isL1 = ["Housing", "Catering", "Camp Services"].includes(n.label);
-        const fill = n.flagged
-          ? "#92400e"
-          : isRoot
-          ? "#1e3a5f"
-          : isL1
-          ? "#1e3a5f"
-          : "#1f2937";
-        const stroke = n.flagged
-          ? "#f59e0b"
-          : isRoot || isL1
-          ? "#3b82f6"
-          : "#374151";
-        const textColor = n.flagged ? "#fcd34d" : isRoot || isL1 ? "#93c5fd" : "#d1d5db";
+        const isL2 = !isRoot && !isL1 && n.x === ROOT_X + COL_W * 2;
+        const fill = isRoot || isL1 ? "#1e3a5f" : isL2 ? "#1a2e4a" : "#1f2937";
+        const stroke = isRoot || isL1 ? "#3b82f6" : isL2 ? "#2d4f7c" : "#374151";
+        const textColor = isRoot || isL1 ? "#93c5fd" : isL2 ? "#7fb3e8" : "#d1d5db";
 
         return (
           <g key={`node-${i}`}>
@@ -236,18 +208,8 @@ function CostTreeSVG() {
               stroke={stroke}
               strokeWidth={isRoot || isL1 ? 1.5 : 1}
             />
-            {n.flagged && (
-              <text
-                x={n.x + 8}
-                y={n.y + NODE_H / 2 + 4}
-                fontSize={10}
-                fill="#f59e0b"
-              >
-                ⚑
-              </text>
-            )}
             <text
-              x={n.x + (n.flagged ? 20 : 8)}
+              x={n.x + 8}
               y={n.y + NODE_H / 2 + 4}
               fontSize={isRoot ? 11 : 9.5}
               fontWeight={isRoot || isL1 ? "600" : "400"}
@@ -258,15 +220,6 @@ function CostTreeSVG() {
           </g>
         );
       })}
-
-      {/* Legend — two rows to avoid overlap */}
-      <g transform={`translate(${svgW - 210}, ${svgH - 56})`}>
-        <rect x={0} y={0} width={200} height={48} rx={4} fill="#111827" stroke="#374151" />
-        <rect x={10} y={9} width={13} height={13} rx={2} fill="#92400e" stroke="#f59e0b" />
-        <text x={29} y={19} fontSize={10} fill="#9ca3af">⚑ Rate above market quote</text>
-        <rect x={10} y={28} width={13} height={13} rx={2} fill="#1e3a5f" stroke="#3b82f6" />
-        <text x={29} y={38} fontSize={10} fill="#9ca3af">Category / sub-category</text>
-      </g>
     </svg>
   );
 }
@@ -381,8 +334,7 @@ export default function ReadmeTab() {
           Cost tree — scope and structure
         </h3>
         <p className="text-xs text-gray-500 max-w-2xl">
-          Qatar operations only · QAR · 26 leaf nodes · materiality floor QAR 500k ·
-          amber nodes are above RFQ benchmark rate
+          Qatar operations only · QAR · 26 leaf nodes · materiality floor QAR 500k
         </p>
         <div className="bg-gray-800 rounded-xl p-4 overflow-x-auto">
           <CostTreeSVG />
