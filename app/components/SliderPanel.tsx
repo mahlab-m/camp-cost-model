@@ -57,6 +57,7 @@ export default function SliderPanel({ sliders, onChange }: Props) {
         <h3 className="text-sm font-semibold text-gray-200 uppercase tracking-wider">
           Volume Assumptions
         </h3>
+        <p className="text-xs text-gray-500 -mt-3">Flex headcount &amp; occupancy — use scenarios to flex rates</p>
         <button
           onClick={() => onChange(DEFAULT_SLIDERS)}
           className="text-xs text-blue-400 hover:text-blue-300"
@@ -66,7 +67,7 @@ export default function SliderPanel({ sliders, onChange }: Props) {
       </div>
 
       <Slider
-        label="Months of 2025 actuals"
+        label="Months of 2026 actuals"
         value={sliders.monthsActuals}
         min={1}
         max={12}
@@ -74,8 +75,8 @@ export default function SliderPanel({ sliders, onChange }: Props) {
         format={(v) => v === 12 ? 'Full year' : `${v} of 12 months`}
         onChange={(v) => set("monthsActuals", v)}
         note={isPartialYear
-          ? `2025 is an estimate: ${sliders.monthsActuals} months of confirmed data + ${12 - sliders.monthsActuals} months projected from contract rates`
-          : "Set below 12 to simulate a mid-year view — 2025 becomes a part-year estimate"
+          ? `2026 is an estimate: ${sliders.monthsActuals} months of confirmed data + ${12 - sliders.monthsActuals} months projected from contract rates`
+          : "Set below 12 to simulate a mid-year view — 2026 becomes a part-year estimate"
         }
       />
 

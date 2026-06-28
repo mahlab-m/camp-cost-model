@@ -22,7 +22,7 @@ const SCENARIOS: { id: Scenario; label: string; desc: string; color: string }[] 
   {
     id: "stressed",
     label: "Stressed",
-    desc: "Faster cost rises, housing spikes at renewal",
+    desc: "Costs rise 1% faster across the board; housing jumps an extra 5% at the 2027 renewal",
     color: "red",
   },
 ];

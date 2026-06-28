@@ -113,12 +113,12 @@ export default function Home() {
               Camp Cost Driver-Based Budget
             </h1>
             <p className="text-xs text-gray-400 mt-0.5">
-              Operations department · 2021–{isPartial ? "2025 estimate" : "2025 actuals"} vs 2026–2030 forecast · Housing · Catering · Camp Services
+              Operations department · 2021–2025 confirmed · 2026–2030 forecast · Housing · Catering · Camp Services
             </p>
           </div>
           <div className="flex items-center gap-8 text-sm">
             <div className="text-right">
-              <div className="text-xs text-gray-500 mb-0.5 whitespace-nowrap">{isPartial ? "2025 Estimate" : "2025 Actual"}</div>
+              <div className="text-xs text-gray-500 mb-0.5 whitespace-nowrap">2025 Actual</div>
               <div className="font-mono text-base font-semibold text-white whitespace-nowrap">
                 QAR {(total2025 / 1e6).toFixed(1)}M
               </div>
@@ -227,7 +227,7 @@ export default function Home() {
 
           {/* Footer */}
           <footer className="text-xs text-gray-600 border-t border-gray-800 pt-4 text-center">
-            Data as at {isPartial ? "2025E" : "2025A"} · Driver-based forecast · Synthetic data for portfolio demonstration ·
+            Data as at {isPartial ? "2026E" : "2026A"} · Driver-based forecast · Synthetic data for portfolio demonstration ·
             AI consolidation layer (Claude Opus/Sonnet) + deterministic recalc (TypeScript) + human review
           </footer>
         </main>

@@ -80,7 +80,7 @@ export default function ForecastChart({
               dataKey="year"
               stroke="#9ca3af"
               tick={{ fontSize: 11 }}
-              tickFormatter={(v) => v === 2025 && isPartial ? "2025E" : String(v)}
+              tickFormatter={(v) => v === 2025 && isPartial ? "2026E" : String(v)}
             />
             <YAxis
               stroke="#9ca3af"
@@ -96,10 +96,10 @@ export default function ForecastChart({
               label={{ value: "Forecast →", fill: "#9ca3af", fontSize: 10 }}
             />
 
-            {/* Actuals line */}
+            {/* Historical line */}
             <Line
               dataKey="actual"
-              name={isPartial ? "Actuals (+ 2025E)" : "Actuals"}
+              name={isPartial ? "Historical (+ 2026E)" : "Historical (2021–2025)"}
               stroke="#9ca3af"
               strokeWidth={2}
               dot={{ r: 3 }}
@@ -182,7 +182,7 @@ export default function ForecastChart({
             dataKey="year"
             stroke="#9ca3af"
             tick={{ fontSize: 11 }}
-            tickFormatter={(v) => v === 2025 && isPartial ? "2025E" : String(v)}
+            tickFormatter={(v) => v === 2025 && isPartial ? "2026E" : String(v)}
           />
           <YAxis
             stroke="#9ca3af"
@@ -195,7 +195,7 @@ export default function ForecastChart({
 
           <Line
             dataKey="actual"
-            name={`${label} (actual)`}
+            name={`${label} (historical)`}
             stroke="#9ca3af"
             strokeWidth={2}
             dot={{ r: 3 }}
