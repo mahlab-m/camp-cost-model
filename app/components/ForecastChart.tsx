@@ -23,7 +23,7 @@ interface Props {
 }
 
 const SCENARIO_STYLE: Record<string, { color: string; dash?: string; label: string }> = {
-  base:      { color: "#60a5fa", label: "Base" },
+  base:      { color: "#60a5fa", label: "Base forecast (2026–2030)" },
   optimised: { color: "#34d399", dash: "6 3", label: "Optimised" },
   stressed:  { color: "#f87171", dash: "6 3", label: "Stressed" },
 };
