@@ -43,11 +43,7 @@ function NodeRow({ node, selectedPath, onSelect, depth = 0 }: Props) {
           {fmt(latest)}
         </span>
         {delta !== null && (
-          <span
-            className={`ml-2 font-mono text-xs shrink-0 ${
-              Number(delta) > 20 ? "text-red-400" : "text-green-400"
-            }`}
-          >
+          <span className="ml-2 font-mono text-xs shrink-0 text-gray-500">
             {Number(delta) > 0 ? "+" : ""}
             {delta}%
           </span>

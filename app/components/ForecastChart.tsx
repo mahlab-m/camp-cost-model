@@ -170,8 +170,6 @@ export default function ForecastChart({
     return row;
   });
 
-  const label = selectedNode.split(" > ").pop() ?? selectedNode;
-
   return (
     <div className="w-full h-72">
       <div className="text-xs text-gray-400 mb-2 truncate">{selectedNode}</div>

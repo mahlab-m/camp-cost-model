@@ -51,7 +51,7 @@ export default function BenchmarkTable({ commentary, onSelect }: Props) {
                   {pct(c.rate_incumbent, c.rate_rfq)}
                 </td>
                 <td className="py-2 text-right font-mono text-white">
-                  QAR {(c.size_of_prize_qar / 1_000_000).toFixed(1)}M
+                  QAR {(c.size_of_prize_qar / 1_000_000).toFixed(2)}M
                 </td>
               </tr>
             ))}
