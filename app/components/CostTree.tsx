@@ -17,8 +17,6 @@ function NodeRow({ node, selectedPath, onSelect, depth = 0 }: Props) {
   const isSelected = selectedPath === node.path;
 
   const latest = node.actuals["2025"] ?? 0;
-  const fcst2030 = node.forecast?.["2030"];
-  const delta = fcst2030 !== undefined ? ((fcst2030 / latest - 1) * 100).toFixed(0) : null;
 
   return (
     <div>
@@ -42,12 +40,6 @@ function NodeRow({ node, selectedPath, onSelect, depth = 0 }: Props) {
         <span className="ml-2 font-mono text-xs text-gray-400 shrink-0">
           {fmt(latest)}
         </span>
-        {delta !== null && (
-          <span className="ml-2 font-mono text-xs shrink-0 text-gray-400">
-            {Number(delta) > 0 ? "+" : ""}
-            {delta}%
-          </span>
-        )}
       </div>
       {hasChildren && open && (
         <div>
