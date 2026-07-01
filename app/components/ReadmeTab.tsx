@@ -1,8 +1,8 @@
 "use client";
 
-// ── Static SVG cost tree ───────────────────────────────────────────────────────
+// Static SVG cost tree
 // MECE consulting framework style: left-to-right branches
-// Pure structural diagram — no benchmark flags (those live on the Dashboard)
+// Pure structural diagram - no benchmark flags (those live on the Dashboard)
 
 interface TreeItem {
   label: string;
@@ -75,7 +75,7 @@ const TREE: TreeItem[] = [
   },
 ];
 
-// Layout constants — wider columns, full container width
+// Layout constants - wider columns, full container width
 const ROOT_X = 24;
 const ROOT_Y = 680;  // vertically centred on the tree's l1 range
 const COL_W = 230;
@@ -224,7 +224,7 @@ function CostTreeSVG() {
   );
 }
 
-// ── Architecture card ─────────────────────────────────────────────────────────
+// Architecture card
 function ArchCard({
   step,
   title,
@@ -238,7 +238,7 @@ function ArchCard({
 }) {
   return (
     <div className={`bg-gray-800 rounded-xl p-5 border-l-4 ${color}`}>
-      <div className="text-xs text-gray-500 mb-1">{step}</div>
+      <div className="text-xs text-gray-300 mb-1">{step}</div>
       <div className="text-sm font-semibold text-white mb-2">{title}</div>
       <div className="space-y-2">
         {lines.map((l, i) => (
@@ -251,7 +251,7 @@ function ArchCard({
   );
 }
 
-// ── Main component ────────────────────────────────────────────────────────────
+// Main component
 export default function ReadmeTab() {
   return (
     <div className="max-w-5xl mx-auto px-6 py-8 space-y-10">
@@ -262,69 +262,69 @@ export default function ReadmeTab() {
           Camp Cost Driver-Based Budgeting Tree
         </h2>
         <p className="text-sm text-gray-400 leading-relaxed max-w-3xl">
-          AI-assisted consolidation that turns weeks of messy ERP exports and contract PDFs
-          into a clean, audit-trailed cost tree — with a five-year scenario forecast to show
-          exactly what switching to lower-priced suppliers at each contract renewal would save.
+          AI-assisted consolidation that turns weeks of scattered cost records and supplier contracts
+          into a clean, structured cost tree - with a five-year scenario forecast showing
+          exactly what switching to a lower-priced supplier at each contract renewal would save.
         </p>
       </div>
 
       {/* What this is */}
       <div className="space-y-4">
-        <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-          What this is
+        <h3 className="text-sm font-semibold text-gray-300 tracking-wider">
+          What This Is
         </h3>
         <p className="text-sm text-gray-300 leading-relaxed max-w-3xl">
-          A camp operation spanning four sites generates five years of SAP GL exports across
-          dozens of cost centres, vendor contracts buried in 25-page PDFs, and a budget file
-          that doesn&apos;t reconcile to the GL. Getting from that raw data to a clean,
-          node-mapped driver tree — the foundation of any credible five-year forecast — is
-          normally two to three weeks of Power Query, VLOOKUP, and SUMIFS. This piece shows
-          what changes when AI handles that step.
+          A camp operation spanning four sites generates five years of cost records across
+          dozens of cost categories, supplier contracts buried in lengthy documents, and a budget
+          file that does not match the cost records. Getting from that raw data to a clean,
+          cost-mapped tree - the foundation of any credible five-year forecast - is
+          normally two to three weeks of manual spreadsheet work. It is not analytical work.
+          It is data preparation. And it has to happen before any actual thinking starts.
+          This piece shows what changes when AI handles that step.
         </p>
         <p className="text-sm text-gray-300 leading-relaxed max-w-3xl">
-          The AI role is specific: it reads 1,111 GL rows with ambiguous narrations and maps
-          each one to a node in the cost tree, using GL code, cost centre, vendor name, and
-          document text as signals. It extracts rate schedules buried at page 17 of a contract
-          PDF and returns a structured rate table. It drafts first-pass commentary on nodes
-          where the incumbent rate exceeds the RFQ benchmark. <strong className="text-white">
-          The AI does no arithmetic.</strong> Every number — actuals, forecast, prize sizing —
-          is computed deterministically in Python or TypeScript. The AI output carries a full
-          audit trail (which signals fired, where it was ambiguous) and is flagged for human
-          review on every surface.
+          The AI role is specific: it reads 1,111 cost entries with vague descriptions and maps
+          each one to the right place in the cost tree, using cost codes, cost category, supplier
+          name, and description text as signals. It extracts rate schedules buried in contract
+          documents and returns a structured table of rates. It drafts a first-pass note on each
+          area where the current rate exceeds what a competing supplier quoted.{" "}
+          <strong className="text-white">
+          The AI does no arithmetic.</strong> Every number - actuals, forecast, savings opportunity -
+          is calculated by the same formula every time, with no model involved.
         </p>
       </div>
 
       {/* Architecture */}
       <div className="space-y-4">
-        <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
+        <h3 className="text-sm font-semibold text-gray-300 tracking-wider">
           Architecture
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <ArchCard
-            step="Step 1 — runs once, offline"
+            step="Step 1 - runs once, at setup"
             title="AI Consolidation"
             color="border-blue-500"
             lines={[
-              "Claude Opus reads the GL exports, contract PDFs, and budget files. It proposes lookup tables (GL→category, cost centre→camp, vendor→service) and maps every transaction to a node in the cost tree.",
-              "Each mapped row carries inference signals (which fields fired) and an ambiguity note where the row was genuinely unclear — mixed lines, unallocated cost centres, reclass narrations.",
+              "The AI reads the cost records, contract documents, and budget files. It proposes category mappings - which entries belong to which part of the cost tree, which cost centre maps to which camp, which supplier provides which service.",
+              "Each mapped entry notes why that call was made, and flags anything genuinely unclear - entries that cover multiple services, or cost records with no obvious home in the tree.",
             ]}
           />
           <ArchCard
-            step="Step 2 — deterministic, milliseconds"
-            title="Roll-up & Forecast"
+            step="Step 2 - recalculates instantly"
+            title="Roll-up and Forecast"
             color="border-green-500"
             lines={[
-              "Python sums the mapped rows into a hierarchical tree and writes the Excel workbook with live formulas. TypeScript runs the same logic in the browser — same input always gives the same output, no model call at runtime.",
-              "The forecast applies contract-specific escalation rates per category, models rate changes at each contract renewal year, and shows three scenarios: Base, Optimised (re-tender at RFQ), and Stressed.",
+              "The calculation layer sums the mapped entries into a cost tree and applies contracted rates to build the forecast. Same inputs always give the same outputs - no AI is involved in the numbers.",
+              "The forecast applies the right escalation rate for each cost category, models how rates change at each contract renewal, and runs three scenarios: Base (current contracts), Optimised (switching to a lower-priced supplier at renewal), and Stressed (costs rise faster, with a housing spike at renewal).",
             ]}
           />
           <ArchCard
-            step="Step 3 — before management use"
+            step="Step 3 - required before use"
             title="Human Review"
             color="border-amber-500"
             lines={[
-              "All AI-proposed mappings sit in a reviewable JSON file. Any row can be overridden. Commentary notes are flagged as AI-drafted on every surface in the app and on every slide.",
-              "The audit trail exists precisely so a reviewer can check and challenge any mapping before numbers reach a budget presentation. The model structures; the finance team owns.",
+              "All AI-proposed mappings are stored in a file that can be reviewed and overridden before any number reaches a forecast. No mapping is treated as final until a person has checked it.",
+              "Commentary notes are marked as AI-drafted on every screen. The AI identifies the pattern; the finance team decides whether to act on it.",
             ]}
           />
         </div>
@@ -332,11 +332,11 @@ export default function ReadmeTab() {
 
       {/* Cost tree */}
       <div className="space-y-4">
-        <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-          Cost tree — scope and structure
+        <h3 className="text-sm font-semibold text-gray-300 tracking-wider">
+          Cost Tree - Scope and Structure
         </h3>
         <p className="text-xs text-gray-500 max-w-2xl">
-          Qatar operations only · QAR · 26 leaf nodes · materiality floor QAR 500k
+          Qatar operations · QAR · 26 cost items · items below QAR 500k excluded
         </p>
         <div className="bg-gray-800 rounded-xl p-4 overflow-x-auto">
           <CostTreeSVG />
@@ -345,35 +345,31 @@ export default function ReadmeTab() {
 
       {/* How to read */}
       <div className="space-y-3">
-        <h3 className="text-xs font-semibold text-gray-500 uppercase tracking-wider">
-          How to read the dashboard
+        <h3 className="text-sm font-semibold text-gray-300 tracking-wider">
+          How to Read the Dashboard
         </h3>
         <ul className="space-y-2 text-sm text-gray-400 max-w-2xl">
           <li className="flex gap-3">
             <span className="text-blue-400 shrink-0">①</span>
-            <span><strong className="text-gray-200">Click any node</strong> in the cost tree to drill into it — the chart updates to show that node&apos;s actuals and forecast across all active scenarios.</span>
+            <span><strong className="text-gray-200">Click any node</strong> in the cost tree to drill into it - the chart updates to show that node&apos;s actuals and forecast across all active scenarios.</span>
           </li>
           <li className="flex gap-3">
             <span className="text-blue-400 shrink-0">②</span>
-            <span><strong className="text-gray-200">Scenario toggle</strong> switches between Base (costs as agreed in current contracts), Optimised (switch to lower-priced supplier quotes when contracts renew — shows the savings as a step down in the line), and Stressed (costs rise faster, with a housing spike at renewal). Base is always on; the others overlay as dashed lines.</span>
+            <span><strong className="text-gray-200">Scenario toggle</strong> switches between Base (costs as agreed in current contracts), Optimised (switch to a lower-priced supplier when contracts renew - the saving shows as a step down in the forecast line), and Stressed (costs rise faster, with a housing spike at the 2027 renewal). Base is always on; the others overlay as dashed lines.</span>
           </li>
           <li className="flex gap-3">
             <span className="text-blue-400 shrink-0">③</span>
-            <span><strong className="text-gray-200">Sliders</strong> flex volume assumptions — occupancy, headcount, meal rate. Escalation rates are locked to contract terms and controlled via scenarios, not sliders.</span>
+            <span><strong className="text-gray-200">Sliders</strong> flex volume assumptions - occupancy, headcount, meal rate. Escalation rates are locked to contract terms and controlled via scenarios, not sliders.</span>
           </li>
           <li className="flex gap-3">
             <span className="text-blue-400 shrink-0">④</span>
-            <span><strong className="text-gray-200">Months of actuals</strong> simulates working with a part-year dataset. Set it to 6, for example, to see what the dashboard looks like in June — 2025 flips from confirmed actuals to an estimate (six months of real data, plus the remaining six months projected from contract rates and volumes).</span>
-          </li>
-          <li className="flex gap-3">
-            <span className="text-blue-400 shrink-0">⑤</span>
-            <span><strong className="text-gray-200">Cost flags table</strong> lists every area where we are paying above what a competing supplier quoted. The annual savings column shows how much we would save per year at current volumes if we switched — this is the same gap you see between the Base and Optimised forecast lines.</span>
+            <span><strong className="text-gray-200">Cost flags table</strong> lists every area where we are paying above what a competing supplier quoted. The annual savings column shows how much we would save per year at current volumes if we switched - this is the same gap you see between the Base and Optimised forecast lines.</span>
           </li>
         </ul>
       </div>
 
       <div className="text-xs text-gray-600 border-t border-gray-800 pt-4">
-        Synthetic data · Portfolio demonstration · All AI outputs flagged for human review
+        Synthetic data · Numbers are illustrative
       </div>
     </div>
   );

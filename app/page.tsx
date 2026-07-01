@@ -112,9 +112,6 @@ export default function Home() {
             <h1 className="text-lg font-semibold text-white">
               Camp Cost Driver-Based Budget
             </h1>
-            <p className="text-xs text-gray-400 mt-0.5">
-              Operations department · 2021–2025 confirmed · 2026–2030 forecast · Housing · Catering · Camp Services
-            </p>
           </div>
           <div className="flex items-center gap-8 text-sm">
             <div className="text-right">
@@ -168,7 +165,7 @@ export default function Home() {
           <div className="bg-gray-800/60 border border-gray-700 rounded-lg px-4 py-2.5 text-xs text-gray-400 flex items-center gap-2">
             <span className="text-blue-400 shrink-0">ⓘ</span>
             <span>
-              <strong className="text-gray-300">Portfolio demo.</strong> All data is synthetic. Forecast uses deterministic arithmetic — no AI model call at runtime. Commentary is AI-drafted; human review required before management use.
+              All data is synthetic. Forecast uses deterministic arithmetic - no AI model call at runtime. Commentary is AI-drafted; human review required before management use.
             </span>
           </div>
 
@@ -194,7 +191,7 @@ export default function Home() {
                   {selectedNode && selectedNode !== "Camp Cost"
                     ? selectedNode.split(" > ").slice(-1)[0]
                     : "Total Camp Cost"}{" "}
-                  — Actuals + Forecast
+                  - Actuals and Forecast
                 </h3>
                 <ForecastChart
                   actuals={data.actuals}
@@ -227,8 +224,7 @@ export default function Home() {
 
           {/* Footer */}
           <footer className="text-xs text-gray-600 border-t border-gray-800 pt-4 text-center">
-            Data as at {isPartial ? "2026E" : "2026A"} · Driver-based forecast · Synthetic data for portfolio demonstration ·
-            AI consolidation layer (Claude Opus/Sonnet) + deterministic recalc (TypeScript) + human review
+            Data as at {isPartial ? "2026E" : "2026A"} · Synthetic data · Numbers are illustrative · Human review required before management use
           </footer>
         </main>
       )}
