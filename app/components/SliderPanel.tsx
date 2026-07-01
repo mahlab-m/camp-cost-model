@@ -101,7 +101,7 @@ export default function SliderPanel({ sliders, onChange }: Props) {
       />
 
       <p className="text-xs text-gray-400 border-t border-gray-700 pt-3">
-        Escalation rates are locked to contract terms. Use the scenario toggle to flex rates.
+        Changes update the forecast chart and the 2030 total above. Escalation rates are locked to contract terms - use the scenario toggle to flex rates.
       </p>
     </div>
   );

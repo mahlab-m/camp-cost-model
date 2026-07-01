@@ -6,9 +6,9 @@
     "rate_incumbent": 4200,
     "rate_rfq": 3800,
     "size_of_prize_qar": 2400000,
-    "lever": "Negotiate renewal terms or re-tender",
-    "draft_note": "Camp B staff accommodation is 10.5% above the best competing offer (QAR 4,200/bed MHC incumbent vs QAR 3,800/bed Peninsula Camp Solutions). The rate differential has persisted through two renewal cycles; MHC benefits from an incumbency premium given the risk of camp disruption during any transition. Lever: open formal negotiations with MHC no later than Q3 2025 (90 days before renewal); issue an RFP in parallel to demonstrate credible competition. Prize: QAR 2.4M pa at 500 beds.",
-    "_source": "fallback \u2014 replace by running with ANTHROPIC_API_KEY"
+    "lever": "Negotiate renewal terms or issue a competing tender",
+    "draft_note": "Camp B staff accommodation is 10.5% above the best competing offer (QAR 4,200/bed MHC incumbent vs QAR 3,800/bed Peninsula Camp Solutions). The rate differential has persisted through two renewal cycles; MHC benefits from an incumbency premium given the risk of camp disruption during any transition. Lever: open formal negotiations with MHC no later than Q3 2026 (90 days before renewal); issue a competing tender in parallel to demonstrate credible competition. Annual saving: QAR 2.4M at current volume (500 beds).",
+    "_source": "fallback - replace by running with ANTHROPIC_API_KEY"
   },
   {
     "node": "Camp Cost > Housing > Camp C > Rent/Lease",
@@ -18,8 +18,8 @@
     "rate_rfq": 880,
     "size_of_prize_qar": 504000,
     "lever": "Negotiate at renewal or bundle with Camp D",
-    "draft_note": "Camp C worker accommodation is 7.9% above the competing quote (QAR 950/bed GCM vs QAR 880/bed Peninsula). The same GCM contract covers Camp D; bundling both camps in renewal negotiations improves leverage. Prize at Camp C: QAR 0.7M pa (600 beds \u00d7 QAR 70 \u00d7 12). Low urgency vs the catering re-RFQ but worth including in the 2026 contract review calendar.",
-    "_source": "fallback \u2014 replace by running with ANTHROPIC_API_KEY"
+    "draft_note": "Camp C worker accommodation is 7.9% above the competing quote (QAR 950/bed GCM vs QAR 880/bed Peninsula). The same GCM contract covers Camp D; bundling both camps in renewal negotiations improves leverage. Annual saving at Camp C: QAR 0.7M (600 beds x QAR 70 x 12). Lower priority than the catering re-tender but worth including in the 2026 contract review.",
+    "_source": "fallback - replace by running with ANTHROPIC_API_KEY"
   },
   {
     "node": "Camp Cost > Housing > Camp D > Rent/Lease",
@@ -29,8 +29,8 @@
     "rate_rfq": 880,
     "size_of_prize_qar": 504000,
     "lever": "Bundle with Camp C renewal",
-    "draft_note": "Camp D worker accommodation carries the same QAR 950/bed rate as Camp C under the GCM contract, vs QAR 880/bed competing offer. 200 beds \u00d7 QAR 70 saving \u00d7 12 months = QAR 168k pa \u2014 modest in isolation but included in the Camp C bundle at no incremental negotiation cost.",
-    "_source": "fallback \u2014 replace by running with ANTHROPIC_API_KEY"
+    "draft_note": "Camp D worker accommodation carries the same QAR 950/bed rate as Camp C under the GCM contract, vs QAR 880/bed competing offer. 200 beds x QAR 70 saving x 12 months = QAR 168k - modest in isolation but included in the Camp C bundle at no incremental negotiation cost.",
+    "_source": "fallback - replace by running with ANTHROPIC_API_KEY"
   },
   {
     "node": "Camp Cost > Catering > Camp A > Executive Dining",
@@ -40,8 +40,8 @@
     "rate_rfq": 58.0,
     "size_of_prize_qar": 127750,
     "lever": "Review at next contract renewal",
-    "draft_note": "Executive Dining is above benchmark. Lever: review unit rates at next contract renewal and compare to internal peer rates.",
-    "_source": "fallback \u2014 replace by running with ANTHROPIC_API_KEY"
+    "draft_note": "Executive Dining is above the competing quote. Lever: review unit rates at next contract renewal and compare to internal peer rates.",
+    "_source": "fallback - replace by running with ANTHROPIC_API_KEY"
   },
   {
     "node": "Camp Cost > Catering > Camp A > Staff Meals",
@@ -50,9 +50,9 @@
     "rate_incumbent": 27.0,
     "rate_rfq": 24.5,
     "size_of_prize_qar": 547500,
-    "lever": "Include in re-RFQ at next renewal",
-    "draft_note": "Camp A staff catering is with ARABIAN HOSPITALITY at QAR 27.00/cover, 10% above the Al Waha competing quote. Volume is smaller than Camp B but the rate exposure is identical. Prize: ~QAR 0.8M pa. Recommend including in the 2026 re-RFQ bundle.",
-    "_source": "fallback \u2014 replace by running with ANTHROPIC_API_KEY"
+    "lever": "Include in competitive re-tender at next renewal",
+    "draft_note": "Camp A staff catering is with ARABIAN HOSPITALITY at QAR 27.00/cover, 10% above the Al Waha competing quote. Volume is smaller than Camp B but the rate exposure is identical. Annual saving: ~QAR 0.8M. Recommend including in the 2026 re-tender bundle.",
+    "_source": "fallback - replace by running with ANTHROPIC_API_KEY"
   },
   {
     "node": "Camp Cost > Catering > Camp B > Staff Meals",
@@ -61,9 +61,9 @@
     "rate_incumbent": 27.0,
     "rate_rfq": 24.5,
     "size_of_prize_qar": 1368750,
-    "lever": "Include in Camp C+D re-RFQ bundle",
-    "draft_note": "Camp B staff catering is 10% above RFQ (QAR 27.00 vs QAR 24.50). Variance is rate-driven; headcount is in line with authorised complement and meal volumes are consistent year-on-year. The same Al Waha quote covers the staff tier; bundling Camp B into the re-RFQ increases the total volume committed and may improve the headline rate further. Prize at current volumes: ~QAR 4.0M pa across the staff tier.",
-    "_source": "fallback \u2014 replace by running with ANTHROPIC_API_KEY"
+    "lever": "Include in Camp C+D re-tender bundle",
+    "draft_note": "Camp B staff catering is 10% above the competing quote (QAR 27.00 vs QAR 24.50). Variance is rate-driven; headcount is in line with authorised complement and meal volumes are consistent year-on-year. The same Al Waha quote covers the staff tier; bundling Camp B into the re-tender increases the total volume committed and may improve the headline rate further. Annual saving at current volumes: ~QAR 4.0M across the staff tier.",
+    "_source": "fallback - replace by running with ANTHROPIC_API_KEY"
   },
   {
     "node": "Camp Cost > Catering > Camp C > Standard Meals",
@@ -72,9 +72,9 @@
     "rate_incumbent": 18.5,
     "rate_rfq": 16.2,
     "size_of_prize_qar": 1511100,
-    "lever": "Re-RFQ at contract renewal (Jan 2026)",
-    "draft_note": "Camp C standard catering is 14% above the best competing quote (QAR 18.50 incumbent vs QAR 16.20 from Al Waha, Oct 2025 RFQ). The variance is rate-driven \u2014 meal volume tracks headcount, which has been stable. The current contract auto-renews in January 2026; the lever is a competitive re-RFQ before that date. At current volume (~1.6M meals/yr Camp C), re-pricing to the RFQ rate implies a QAR 3.7M annual saving.",
-    "_source": "fallback \u2014 replace by running with ANTHROPIC_API_KEY"
+    "lever": "Competitive re-tender at contract renewal (Jan 2026)",
+    "draft_note": "Camp C standard catering is 14% above the best competing quote (QAR 18.50 incumbent vs QAR 16.20 from Al Waha, Oct 2025). The variance is rate-driven - meal volume tracks headcount, which has been stable. The current contract auto-renews in January 2026; the lever is a competitive re-tender before that date. At current volume (~1.6M meals/yr Camp C), switching to the competing rate implies a QAR 3.7M annual saving.",
+    "_source": "fallback - replace by running with ANTHROPIC_API_KEY"
   },
   {
     "node": "Camp Cost > Catering > Camp D > Standard Meals",
@@ -83,8 +83,8 @@
     "rate_incumbent": 18.5,
     "rate_rfq": 16.2,
     "size_of_prize_qar": 1511100,
-    "lever": "Bundle with Camp C re-RFQ",
-    "draft_note": "Camp D standard catering carries the same 14% rate premium as Camp C (same incumbent, same rate schedule). Volume is lower (~540k meals/yr) but the same re-RFQ exercise covers both camps simultaneously. Bundling increases volume leverage with any incoming bidder; Camp D incremental prize is ~QAR 1.2M pa.",
-    "_source": "fallback \u2014 replace by running with ANTHROPIC_API_KEY"
+    "lever": "Bundle with Camp C re-tender",
+    "draft_note": "Camp D standard catering carries the same 14% rate premium as Camp C (same incumbent, same rate schedule). Volume is lower (~540k meals/yr) but the same re-tender exercise covers both camps simultaneously. Bundling increases volume leverage with any incoming bidder; Camp D incremental annual saving is ~QAR 1.2M.",
+    "_source": "fallback - replace by running with ANTHROPIC_API_KEY"
   }
 ]
