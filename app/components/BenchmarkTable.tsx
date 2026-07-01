@@ -16,8 +16,8 @@ export default function BenchmarkTable({ commentary, onSelect }: Props) {
 
   return (
     <div className="bg-gray-800 rounded-xl p-5">
-      <h3 className="text-sm font-semibold text-gray-200 uppercase tracking-wider mb-4">
-        Cost flags — where we are paying above market
+      <h3 className="text-sm font-semibold text-gray-200 tracking-wider mb-4">
+        Cost Flags - Where We Are Paying Above Market
       </h3>
       <div className="overflow-x-auto">
         <table className="w-full text-sm">
@@ -72,8 +72,8 @@ export default function BenchmarkTable({ commentary, onSelect }: Props) {
           </tfoot>
         </table>
       </div>
-      <p className="text-xs text-gray-500 mt-3">
-        Savings = annual volume × (current rate − market quote). Human review required before presenting to management.
+      <p className="text-xs text-gray-400 mt-3">
+        Savings = annual volume × (current rate - market quote). Human review required before presenting to management.
       </p>
     </div>
   );

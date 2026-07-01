@@ -40,7 +40,7 @@ function Slider({
         onChange={(e) => onChange(Number(e.target.value))}
         className="w-full accent-blue-500"
       />
-      {note && <p className="text-xs text-gray-600">{note}</p>}
+      {note && <p className="text-xs text-gray-400">{note}</p>}
     </div>
   );
 }
@@ -49,15 +49,12 @@ export default function SliderPanel({ sliders, onChange }: Props) {
   const set = (key: keyof SliderState, val: number) =>
     onChange({ ...sliders, [key]: val });
 
-  const isPartialYear = sliders.monthsActuals < 12;
-
   return (
     <div className="bg-gray-800 rounded-xl p-5 space-y-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-gray-200 uppercase tracking-wider">
+        <h3 className="text-sm font-semibold text-gray-200 tracking-wider">
           Volume Assumptions
         </h3>
-        <p className="text-xs text-gray-500 -mt-3">Flex headcount &amp; occupancy — use scenarios to flex rates</p>
         <button
           onClick={() => onChange(DEFAULT_SLIDERS)}
           className="text-xs text-blue-400 hover:text-blue-300"
@@ -65,22 +62,6 @@ export default function SliderPanel({ sliders, onChange }: Props) {
           Reset
         </button>
       </div>
-
-      <Slider
-        label="Months of 2026 actuals"
-        value={sliders.monthsActuals}
-        min={1}
-        max={12}
-        step={1}
-        format={(v) => v === 12 ? 'Full year' : `${v} of 12 months`}
-        onChange={(v) => set("monthsActuals", v)}
-        note={isPartialYear
-          ? `2026 is an estimate: ${sliders.monthsActuals} months of confirmed data + ${12 - sliders.monthsActuals} months projected from contract rates`
-          : "Set below 12 to simulate a mid-year view — 2026 becomes a part-year estimate"
-        }
-      />
-
-      <div className="border-t border-gray-700" />
 
       <Slider
         label="Occupancy"
@@ -119,8 +100,8 @@ export default function SliderPanel({ sliders, onChange }: Props) {
         onChange={(v) => set("mealPrice", v)}
       />
 
-      <p className="text-xs text-gray-600 border-t border-gray-700 pt-3">
-        Escalation rates locked to contract terms. Use scenario toggle to flex.
+      <p className="text-xs text-gray-400 border-t border-gray-700 pt-3">
+        Escalation rates are locked to contract terms. Use the scenario toggle to flex rates.
       </p>
     </div>
   );

@@ -187,7 +187,7 @@ export default function Home() {
             {/* Chart + Commentary — right */}
             <div className="col-span-8 space-y-5">
               <div className="bg-gray-800 rounded-xl p-5">
-                <h3 className="text-sm font-semibold text-gray-200 uppercase tracking-wider mb-4">
+                <h3 className="text-sm font-semibold text-gray-200 tracking-wider mb-4">
                   {selectedNode && selectedNode !== "Camp Cost"
                     ? selectedNode.split(" > ").slice(-1)[0]
                     : "Total Camp Cost"}{" "}

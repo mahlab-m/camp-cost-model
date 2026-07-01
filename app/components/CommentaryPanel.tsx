@@ -63,7 +63,7 @@ export default function CommentaryPanel({ commentary, selectedNode }: Props) {
 
   if (!selectedNode) {
     return (
-      <div className="bg-gray-800 rounded-xl p-5 text-gray-500 text-sm">
+      <div className="bg-gray-800 rounded-xl p-5 text-gray-400 text-sm">
         Select a node in the tree to view commentary.
       </div>
     );
@@ -72,13 +72,13 @@ export default function CommentaryPanel({ commentary, selectedNode }: Props) {
   if (!baked) {
     return (
       <div className="bg-gray-800 rounded-xl p-5 space-y-3">
-        <h3 className="text-sm font-semibold text-gray-200 uppercase tracking-wider">
+        <h3 className="text-sm font-semibold text-gray-200 tracking-wider">
           Commentary
         </h3>
-        <p className="text-gray-500 text-sm">
-          No flag on this node — within benchmark.
+        <p className="text-gray-400 text-sm">
+          No flag on this node - within benchmark.
         </p>
-        <div className="text-xs text-gray-600 truncate">{selectedNode}</div>
+        <div className="text-xs text-gray-400 truncate">{selectedNode}</div>
       </div>
     );
   }
@@ -87,10 +87,10 @@ export default function CommentaryPanel({ commentary, selectedNode }: Props) {
     <div className="bg-gray-800 rounded-xl p-5 space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-gray-200 uppercase tracking-wider">
+          <h3 className="text-sm font-semibold text-gray-200 tracking-wider">
             Commentary
           </h3>
-          <p className="text-xs text-gray-500 mt-0.5 truncate max-w-xs">
+          <p className="text-xs text-gray-400 mt-0.5 truncate max-w-xs">
             {selectedNode}
           </p>
         </div>
@@ -135,13 +135,13 @@ export default function CommentaryPanel({ commentary, selectedNode }: Props) {
 
       {baked.lever && (
         <div className="text-xs text-gray-400">
-          <span className="text-gray-500">Lever: </span>
+          <span className="text-gray-300">Lever: </span>
           {baked.lever}
         </div>
       )}
 
-      <p className="text-xs text-gray-600">
-        AI-drafted — human review required before presenting to management.
+      <p className="text-xs text-gray-400">
+        AI-drafted - human review required before presenting to management.
       </p>
     </div>
   );
