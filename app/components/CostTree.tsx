@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import { TreeNode } from "../lib/types";
 import { fmt } from "../lib/data";
 
@@ -73,9 +73,21 @@ interface TreePanelProps {
 
 export default function CostTree({ tree, selectedPath, onSelect }: TreePanelProps) {
   const [forceOpen, setForceOpen] = useState<boolean | undefined>(undefined);
+  const [showFade, setShowFade] = useState(false);
+  const scrollRef = useRef<HTMLDivElement>(null);
+
+  const checkScroll = () => {
+    const el = scrollRef.current;
+    if (!el) return;
+    const atBottom = el.scrollTop + el.clientHeight >= el.scrollHeight - 4;
+    setShowFade(el.scrollHeight > el.clientHeight && !atBottom);
+  };
+
+  // Re-check after every render (catches expand/collapse content changes)
+  useEffect(() => { checkScroll(); });
 
   return (
-    <div className="bg-gray-800 rounded-xl p-4 overflow-y-auto max-h-[600px]">
+    <div className="bg-gray-800 rounded-xl p-4">
       <div className="flex justify-between items-center mb-3">
         <h3 className="text-sm font-semibold text-gray-200 tracking-wider">
           Cost Tree
@@ -96,15 +108,28 @@ export default function CostTree({ tree, selectedPath, onSelect }: TreePanelProp
           </button>
         </div>
       </div>
-      <NodeRow
-        node={tree}
-        selectedPath={selectedPath}
-        onSelect={onSelect}
-        depth={0}
-        forceOpen={forceOpen}
-        onManualToggle={() => setForceOpen(undefined)}
-      />
-      <p className="text-xs text-gray-400 mt-4 px-2">⚑ = paying above market quote</p>
+
+      <div className="relative">
+        <div
+          ref={scrollRef}
+          onScroll={checkScroll}
+          className="overflow-y-auto max-h-[380px]"
+        >
+          <NodeRow
+            node={tree}
+            selectedPath={selectedPath}
+            onSelect={onSelect}
+            depth={0}
+            forceOpen={forceOpen}
+            onManualToggle={() => setForceOpen(undefined)}
+          />
+          <p className="text-xs text-gray-400 mt-4 px-2">⚑ = paying above market quote</p>
+        </div>
+
+        {showFade && (
+          <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-gray-800 to-transparent pointer-events-none" />
+        )}
+      </div>
     </div>
   );
 }
