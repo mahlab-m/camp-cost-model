@@ -115,19 +115,19 @@ export default function Home() {
           </div>
           <div className="flex items-center gap-8 text-sm">
             <div className="text-right">
-              <div className="text-xs text-gray-500 mb-0.5 whitespace-nowrap">2025 Actual</div>
+              <div className="text-xs text-gray-400 mb-0.5 whitespace-nowrap">2025 Actual</div>
               <div className="font-mono text-base font-semibold text-white whitespace-nowrap">
                 QAR {(total2025 / 1e6).toFixed(1)}M
               </div>
             </div>
             <div className="text-right">
-              <div className="text-xs text-gray-500 mb-0.5 whitespace-nowrap">2030 Forecast</div>
+              <div className="text-xs text-gray-400 mb-0.5 whitespace-nowrap">2030 Forecast</div>
               <div className="font-mono text-base font-semibold text-blue-400 whitespace-nowrap">
                 QAR {(total2030 / 1e6).toFixed(1)}M
               </div>
             </div>
             <div className="text-right">
-              <div className="text-xs text-gray-500 mb-0.5 whitespace-nowrap">Savings opportunity</div>
+              <div className="text-xs text-gray-400 mb-0.5 whitespace-nowrap">Savings opportunity</div>
               <div className="font-mono text-base font-semibold text-green-400 whitespace-nowrap">
                 QAR {(prizeTotal / 1e6).toFixed(1)}M/yr
               </div>
@@ -223,7 +223,7 @@ export default function Home() {
           </div>
 
           {/* Footer */}
-          <footer className="text-xs text-gray-600 border-t border-gray-800 pt-4 text-center">
+          <footer className="text-xs text-gray-400 border-t border-gray-800 pt-4 text-center">
             Data as at {isPartial ? "2026E" : "2026A"} · Synthetic data · Numbers are illustrative · Human review required before management use
           </footer>
         </main>

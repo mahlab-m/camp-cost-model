@@ -335,7 +335,7 @@ export default function ReadmeTab() {
         <h3 className="text-sm font-semibold text-gray-300 tracking-wider">
           Cost Tree - Scope and Structure
         </h3>
-        <p className="text-xs text-gray-500 max-w-2xl">
+        <p className="text-xs text-gray-400 max-w-2xl">
           Qatar operations · QAR · 26 cost items · items below QAR 500k excluded
         </p>
         <div className="bg-gray-800 rounded-xl p-4 overflow-x-auto">
@@ -368,7 +368,7 @@ export default function ReadmeTab() {
         </ul>
       </div>
 
-      <div className="text-xs text-gray-600 border-t border-gray-800 pt-4">
+      <div className="text-xs text-gray-400 border-t border-gray-800 pt-4">
         Synthetic data · Numbers are illustrative
       </div>
     </div>

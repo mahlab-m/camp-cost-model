@@ -59,7 +59,7 @@ export default function BenchmarkTable({ commentary, onSelect }: Props) {
           <tfoot>
             <tr className="text-gray-200 font-semibold">
               <td colSpan={4} className="pt-3 text-right pr-4">
-                Total annual savings
+                Total annual saving
               </td>
               <td className="pt-3 text-right font-mono">
                 QAR{" "}

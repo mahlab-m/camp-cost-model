@@ -117,7 +117,7 @@ export default function CommentaryPanel({ commentary, selectedNode }: Props) {
           </div>
         </div>
         <div className="bg-gray-700/50 rounded p-3">
-          <div className="text-gray-400 mb-1">Annual savings</div>
+          <div className="text-gray-400 mb-1">Annual saving</div>
           <div className="font-mono text-green-400">
             QAR {(baked.size_of_prize_qar / 1_000_000).toFixed(1)}M/yr
           </div>
