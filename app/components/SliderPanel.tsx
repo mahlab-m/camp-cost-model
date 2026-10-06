@@ -28,8 +28,8 @@ function Slider({
   return (
     <div className="space-y-1">
       <div className="flex justify-between text-sm">
-        <span className="text-gray-400">{label}</span>
-        <span className="font-mono text-white">{format(value)}</span>
+        <span className="text-gray-600">{label}</span>
+        <span className="font-mono text-gray-900">{format(value)}</span>
       </div>
       <input
         type="range"
@@ -40,7 +40,7 @@ function Slider({
         onChange={(e) => onChange(Number(e.target.value))}
         className="w-full accent-blue-500"
       />
-      {note && <p className="text-xs text-gray-400">{note}</p>}
+      {note && <p className="text-xs text-gray-600">{note}</p>}
     </div>
   );
 }
@@ -50,14 +50,14 @@ export default function SliderPanel({ sliders, onChange }: Props) {
     onChange({ ...sliders, [key]: val });
 
   return (
-    <div className="bg-gray-800 rounded-xl p-5 space-y-5">
+    <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-5">
       <div className="flex items-center justify-between">
-        <h3 className="text-sm font-semibold text-gray-200 tracking-wider">
+        <h3 className="text-sm font-semibold text-gray-800 tracking-wider">
           Volume Assumptions
         </h3>
         <button
           onClick={() => onChange(DEFAULT_SLIDERS)}
-          className="text-xs text-blue-400 hover:text-blue-300"
+          className="text-xs text-blue-600 hover:text-blue-800"
         >
           Reset
         </button>
@@ -100,7 +100,7 @@ export default function SliderPanel({ sliders, onChange }: Props) {
         onChange={(v) => set("mealPrice", v)}
       />
 
-      <p className="text-xs text-gray-400 border-t border-gray-700 pt-3">
+      <p className="text-xs text-gray-600 border-t border-gray-200 pt-3">
         Changes update the forecast chart and the 2030 total above. Escalation rates are locked to contract terms - use the scenario toggle to flex rates.
       </p>
     </div>

@@ -63,7 +63,7 @@ export default function CommentaryPanel({ commentary, selectedNode }: Props) {
 
   if (!selectedNode) {
     return (
-      <div className="bg-gray-800 rounded-xl p-5 text-gray-400 text-sm">
+      <div className="bg-white border border-gray-200 rounded-xl p-5 text-gray-600 text-sm">
         Select a node in the tree to view commentary.
       </div>
     );
@@ -71,76 +71,76 @@ export default function CommentaryPanel({ commentary, selectedNode }: Props) {
 
   if (!baked) {
     return (
-      <div className="bg-gray-800 rounded-xl p-5 space-y-3">
-        <h3 className="text-sm font-semibold text-gray-200 tracking-wider">
+      <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-3">
+        <h3 className="text-sm font-semibold text-gray-800 tracking-wider">
           Commentary
         </h3>
-        <p className="text-gray-400 text-sm">
+        <p className="text-gray-600 text-sm">
           No flag on this node - within benchmark.
         </p>
-        <div className="text-xs text-gray-400 truncate">{selectedNode}</div>
+        <div className="text-xs text-gray-600 truncate">{selectedNode}</div>
       </div>
     );
   }
 
   return (
-    <div className="bg-gray-800 rounded-xl p-5 space-y-4">
+    <div className="bg-white border border-gray-200 rounded-xl p-5 space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <h3 className="text-sm font-semibold text-gray-200 tracking-wider">
+          <h3 className="text-sm font-semibold text-gray-800 tracking-wider">
             Commentary
           </h3>
-          <p className="text-xs text-gray-400 mt-0.5 truncate max-w-xs">
+          <p className="text-xs text-gray-600 mt-0.5 truncate max-w-xs">
             {selectedNode}
           </p>
         </div>
         <button
           onClick={regenerate}
           disabled={streaming}
-          className="text-xs bg-blue-600 hover:bg-blue-500 disabled:bg-gray-600 text-white px-3 py-1.5 rounded shrink-0 transition-colors"
+          className="text-xs bg-blue-600 hover:bg-blue-500 disabled:bg-gray-300 text-white px-3 py-1.5 rounded shrink-0 transition-colors"
         >
           {streaming ? "Generating…" : "Regenerate"}
         </button>
       </div>
 
       <div className="grid grid-cols-3 gap-3 text-xs">
-        <div className="bg-gray-700/50 rounded p-3">
-          <div className="text-gray-400 mb-1">2025 Actual</div>
-          <div className="font-mono text-white">
+        <div className="bg-gray-50 rounded p-3">
+          <div className="text-gray-600 mb-1">2025 Actual</div>
+          <div className="font-mono text-gray-900">
             QAR {(baked.actual_2025_qar / 1_000_000).toFixed(1)}M
           </div>
         </div>
-        <div className="bg-gray-700/50 rounded p-3">
-          <div className="text-gray-400 mb-1">% above market quote</div>
-          <div className="font-mono text-red-400">
+        <div className="bg-gray-50 rounded p-3">
+          <div className="text-gray-600 mb-1">% above market quote</div>
+          <div className="font-mono text-red-700">
             +{((baked.rate_incumbent / baked.rate_rfq - 1) * 100).toFixed(0)}%
           </div>
         </div>
-        <div className="bg-gray-700/50 rounded p-3">
-          <div className="text-gray-400 mb-1">Annual saving</div>
-          <div className="font-mono text-green-400">
+        <div className="bg-gray-50 rounded p-3">
+          <div className="text-gray-600 mb-1">Annual saving</div>
+          <div className="font-mono text-green-700">
             QAR {(baked.size_of_prize_qar / 1_000_000).toFixed(1)}M/yr
           </div>
         </div>
       </div>
 
       {displayNote && (
-        <div className="text-sm text-gray-300 leading-relaxed border-l-2 border-blue-500 pl-4 min-h-[3rem]">
+        <div className="text-sm text-gray-700 leading-relaxed border-l-2 border-blue-500 pl-4 min-h-[3rem]">
           {displayNote}
           {streaming && (
-            <span className="inline-block w-0.5 h-4 bg-blue-400 ml-0.5 animate-pulse align-middle" />
+            <span className="inline-block w-0.5 h-4 bg-blue-600 ml-0.5 animate-pulse align-middle" />
           )}
         </div>
       )}
 
       {baked.lever && (
-        <div className="text-xs text-gray-400">
-          <span className="text-gray-300">Lever: </span>
+        <div className="text-xs text-gray-600">
+          <span className="text-gray-700">Lever: </span>
           {baked.lever}
         </div>
       )}
 
-      <p className="text-xs text-gray-400">
+      <p className="text-xs text-gray-600">
         AI-drafted - human review required before presenting to management.
       </p>
     </div>

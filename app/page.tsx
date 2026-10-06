@@ -87,7 +87,7 @@ export default function Home() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center text-red-400">
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center text-red-700">
         Error loading data: {error}
       </div>
     );
@@ -95,7 +95,7 @@ export default function Home() {
 
   if (!data || !treeWithForecast || !scenarios) {
     return (
-      <div className="min-h-screen bg-gray-900 flex items-center justify-center text-gray-500">
+      <div className="min-h-screen bg-gray-100 flex items-center justify-center text-gray-600">
         Loading…
       </div>
     );
@@ -104,31 +104,31 @@ export default function Home() {
   const isPartial = sliders.monthsActuals < 12;
 
   return (
-    <div className="min-h-screen bg-gray-900 text-gray-100">
+    <div className="min-h-screen bg-gray-100 text-gray-900">
       {/* Header */}
-      <header className="border-b border-gray-700 px-6 py-4">
+      <header className="bg-white border-b border-gray-200 px-6 py-4">
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           <div>
-            <h1 className="text-lg font-semibold text-white">
+            <h1 className="text-lg font-semibold text-gray-900">
               Camp Cost Driver-Based Budget
             </h1>
           </div>
           <div className="flex items-center gap-8 text-sm">
             <div className="text-right">
-              <div className="text-xs text-gray-400 mb-0.5 whitespace-nowrap">2025 Actual</div>
-              <div className="font-mono text-base font-semibold text-white whitespace-nowrap">
+              <div className="text-xs text-gray-600 mb-0.5 whitespace-nowrap">2025 Actual</div>
+              <div className="font-mono text-base font-semibold text-gray-900 whitespace-nowrap">
                 QAR {(total2025 / 1e6).toFixed(1)}M
               </div>
             </div>
             <div className="text-right">
-              <div className="text-xs text-gray-400 mb-0.5 whitespace-nowrap">2030 Forecast</div>
-              <div className="font-mono text-base font-semibold text-blue-400 whitespace-nowrap">
+              <div className="text-xs text-gray-600 mb-0.5 whitespace-nowrap">2030 Forecast</div>
+              <div className="font-mono text-base font-semibold text-blue-600 whitespace-nowrap">
                 QAR {(total2030 / 1e6).toFixed(1)}M
               </div>
             </div>
             <div className="text-right">
-              <div className="text-xs text-gray-400 mb-0.5 whitespace-nowrap">Savings opportunity</div>
-              <div className="font-mono text-base font-semibold text-green-400 whitespace-nowrap">
+              <div className="text-xs text-gray-600 mb-0.5 whitespace-nowrap">Savings opportunity</div>
+              <div className="font-mono text-base font-semibold text-green-700 whitespace-nowrap">
                 QAR {(prizeTotal / 1e6).toFixed(1)}M/yr
               </div>
             </div>
@@ -137,7 +137,7 @@ export default function Home() {
       </header>
 
       {/* Tab nav */}
-      <div className="border-b border-gray-700 px-6">
+      <div className="bg-white border-b border-gray-200 px-6">
         <div className="max-w-7xl mx-auto flex gap-0">
           {(["readme", "dashboard"] as Tab[]).map((t) => (
             <button
@@ -145,8 +145,8 @@ export default function Home() {
               onClick={() => setTab(t)}
               className={`px-5 py-3 text-sm font-medium border-b-2 transition-colors ${
                 tab === t
-                  ? "border-blue-500 text-white"
-                  : "border-transparent text-gray-400 hover:text-gray-200"
+                  ? "border-blue-500 text-gray-900"
+                  : "border-transparent text-gray-600 hover:text-gray-900"
               }`}
             >
               {t === "dashboard" ? "Dashboard" : "How it works"}
@@ -162,8 +162,8 @@ export default function Home() {
       {tab === "dashboard" && (
         <main className="max-w-7xl mx-auto px-6 py-6 space-y-6">
           {/* Disclaimer */}
-          <div className="bg-gray-800/60 border border-gray-700 rounded-lg px-4 py-2.5 text-xs text-gray-400 flex items-center gap-2">
-            <span className="text-blue-400 shrink-0">ⓘ</span>
+          <div className="bg-white border border-gray-200 rounded-lg px-4 py-2.5 text-xs text-gray-600 flex items-center gap-2">
+            <span className="text-blue-600 shrink-0">ⓘ</span>
             <span>
               All data is synthetic. Forecast uses deterministic arithmetic - no AI model call at runtime. Commentary is AI-drafted; human review required before management use.
             </span>
@@ -186,8 +186,8 @@ export default function Home() {
 
             {/* Chart + Commentary — right */}
             <div className="col-span-8 space-y-5">
-              <div className="bg-gray-800 rounded-xl p-5">
-                <h3 className="text-sm font-semibold text-gray-200 tracking-wider mb-4">
+              <div className="bg-white border border-gray-200 rounded-xl p-5">
+                <h3 className="text-sm font-semibold text-gray-800 tracking-wider mb-4">
                   {selectedNode && selectedNode !== "Camp Cost"
                     ? selectedNode.split(" > ").slice(-1)[0]
                     : "Total Camp Cost"}{" "}
@@ -223,7 +223,7 @@ export default function Home() {
           </div>
 
           {/* Footer */}
-          <footer className="text-xs text-gray-400 border-t border-gray-800 pt-4 text-center">
+          <footer className="text-xs text-gray-600 border-t border-gray-200 pt-4 text-center">
             Data as at {isPartial ? "2026E" : "2026A"} · Synthetic data · Numbers are illustrative · Human review required before management use
           </footer>
         </main>

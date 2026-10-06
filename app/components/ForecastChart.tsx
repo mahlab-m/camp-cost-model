@@ -23,9 +23,9 @@ interface Props {
 }
 
 const SCENARIO_STYLE: Record<string, { color: string; dash?: string; label: string }> = {
-  base:      { color: "#60a5fa", label: "Base forecast (2026–2030)" },
-  optimised: { color: "#34d399", dash: "6 3", label: "Optimised" },
-  stressed:  { color: "#f87171", dash: "6 3", label: "Stressed" },
+  base:      { color: "#2563eb", label: "Base forecast (2026–2030)" },
+  optimised: { color: "#15803d", dash: "6 3", label: "Optimised" },
+  stressed:  { color: "#b91c1c", dash: "6 3", label: "Stressed" },
 };
 
 
@@ -75,15 +75,15 @@ export default function ForecastChart({
       <div className="w-full h-72">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 8, right: 16, left: 16, bottom: 8 }}>
-            <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+            <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
             <XAxis
               dataKey="year"
-              stroke="#9ca3af"
+              stroke="#4B5563"
               tick={{ fontSize: 11 }}
               tickFormatter={(v) => v === 2025 && isPartial ? "2026E" : String(v)}
             />
             <YAxis
-              stroke="#9ca3af"
+              stroke="#4B5563"
               tick={{ fontSize: 11 }}
               tickFormatter={(v) => `${(v / 1e6).toFixed(0)}M`}
             />
@@ -91,16 +91,16 @@ export default function ForecastChart({
             <Legend />
             <ReferenceLine
               x={2025}
-              stroke="#6b7280"
+              stroke="#9CA3AF"
               strokeDasharray="4 4"
-              label={{ value: "Forecast →", fill: "#9ca3af", fontSize: 10 }}
+              label={{ value: "Forecast →", fill: "#4B5563", fontSize: 10 }}
             />
 
             {/* Historical line */}
             <Line
               dataKey="actual"
               name={isPartial ? "Historical (+ 2026E)" : "Historical (2021–2025)"}
-              stroke="#9ca3af"
+              stroke="#111827"
               strokeWidth={2}
               dot={{ r: 3 }}
               connectNulls
@@ -172,29 +172,29 @@ export default function ForecastChart({
 
   return (
     <div className="w-full h-72">
-      <div className="text-xs text-gray-400 mb-2 truncate">{selectedNode}</div>
+      <div className="text-xs text-gray-600 mb-2 truncate">{selectedNode}</div>
       <ResponsiveContainer width="100%" height="100%">
         <LineChart data={data} margin={{ top: 8, right: 16, left: 16, bottom: 8 }}>
-          <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+          <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
           <XAxis
             dataKey="year"
-            stroke="#9ca3af"
+            stroke="#4B5563"
             tick={{ fontSize: 11 }}
             tickFormatter={(v) => v === 2025 && isPartial ? "2026E" : String(v)}
           />
           <YAxis
-            stroke="#9ca3af"
+            stroke="#4B5563"
             tick={{ fontSize: 11 }}
             tickFormatter={(v) => `${(v / 1e6).toFixed(1)}M`}
           />
           <Tooltip formatter={(v) => fmtM(v)} />
           <Legend />
-          <ReferenceLine x={2025} stroke="#6b7280" strokeDasharray="4 4" />
+          <ReferenceLine x={2025} stroke="#9CA3AF" strokeDasharray="4 4" />
 
           <Line
             dataKey="actual"
             name="Historical (2021–2025)"
-            stroke="#9ca3af"
+            stroke="#111827"
             strokeWidth={2}
             dot={{ r: 3 }}
             connectNulls

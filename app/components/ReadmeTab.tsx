@@ -182,7 +182,7 @@ function CostTreeSVG() {
             key={`line-${i}`}
             d={`M ${n.parentX} ${n.parentY} C ${n.parentX! + 30} ${n.parentY}, ${n.x - 30} ${n.y + NODE_H / 2}, ${n.x} ${n.y + NODE_H / 2}`}
             fill="none"
-            stroke="#374151"
+            stroke="#D1D5DB"
             strokeWidth="1"
           />
         ))}
@@ -192,9 +192,9 @@ function CostTreeSVG() {
         const isRoot = n.label === "Camp Cost";
         const isL1 = ["Housing", "Catering", "Camp Services"].includes(n.label);
         const isL2 = !isRoot && !isL1 && n.x === ROOT_X + COL_W * 2;
-        const fill = isRoot || isL1 ? "#1e3a5f" : isL2 ? "#1a2e4a" : "#1f2937";
-        const stroke = isRoot || isL1 ? "#3b82f6" : isL2 ? "#2d4f7c" : "#374151";
-        const textColor = isRoot || isL1 ? "#93c5fd" : isL2 ? "#7fb3e8" : "#d1d5db";
+        const fill = isRoot || isL1 ? "#DBEAFE" : isL2 ? "#EFF6FF" : "#F9FAFB";
+        const stroke = isRoot || isL1 ? "#3B82F6" : isL2 ? "#93C5FD" : "#D1D5DB";
+        const textColor = isRoot || isL1 ? "#1E3A8A" : isL2 ? "#1E40AF" : "#374151";
 
         return (
           <g key={`node-${i}`}>
@@ -237,12 +237,12 @@ function ArchCard({
   color: string;
 }) {
   return (
-    <div className={`bg-gray-800 rounded-xl p-5 border-l-4 ${color}`}>
-      <div className="text-xs text-gray-300 mb-1">{step}</div>
-      <div className="text-sm font-semibold text-white mb-2">{title}</div>
+    <div className={`bg-white shadow-sm rounded-xl p-5 border-l-4 ${color}`}>
+      <div className="text-xs text-gray-700 mb-1">{step}</div>
+      <div className="text-sm font-semibold text-gray-900 mb-2">{title}</div>
       <div className="space-y-2">
         {lines.map((l, i) => (
-          <p key={i} className="text-sm text-gray-400 leading-relaxed">
+          <p key={i} className="text-sm text-gray-600 leading-relaxed">
             {l}
           </p>
         ))}
@@ -258,10 +258,10 @@ export default function ReadmeTab() {
 
       {/* Positioning line */}
       <div className="border-l-4 border-blue-500 pl-5">
-        <h2 className="text-xl font-semibold text-white mb-2">
+        <h2 className="text-xl font-semibold text-gray-900 mb-2">
           Camp Cost Driver-Based Budgeting Tree
         </h2>
-        <p className="text-sm text-gray-400 leading-relaxed max-w-3xl">
+        <p className="text-sm text-gray-600 leading-relaxed max-w-3xl">
           AI-assisted consolidation that turns weeks of scattered cost records and supplier contracts
           into a clean, structured cost tree - with a five-year scenario forecast showing
           exactly what switching to a lower-priced supplier at each contract renewal would save.
@@ -270,10 +270,10 @@ export default function ReadmeTab() {
 
       {/* What this is */}
       <div className="space-y-4">
-        <h3 className="text-sm font-semibold text-gray-300 tracking-wider">
+        <h3 className="text-sm font-semibold text-gray-700 tracking-wider">
           What This Is
         </h3>
-        <p className="text-sm text-gray-300 leading-relaxed max-w-3xl">
+        <p className="text-sm text-gray-700 leading-relaxed max-w-3xl">
           A camp operation spanning four sites generates five years of cost records across
           dozens of cost categories, supplier contracts buried in lengthy documents, and a budget
           file that does not match the cost records. Getting from that raw data to a clean,
@@ -282,13 +282,13 @@ export default function ReadmeTab() {
           It is data preparation. And it has to happen before any actual thinking starts.
           This piece shows what changes when AI handles that step.
         </p>
-        <p className="text-sm text-gray-300 leading-relaxed max-w-3xl">
+        <p className="text-sm text-gray-700 leading-relaxed max-w-3xl">
           The AI role is specific: it reads 1,111 cost entries with vague descriptions and maps
           each one to the right place in the cost tree, using cost codes, cost category, supplier
           name, and description text as signals. It extracts rate schedules buried in contract
           documents and returns a structured table of rates. It drafts a first-pass note on each
           area where the current rate exceeds what a competing supplier quoted.{" "}
-          <strong className="text-white">
+          <strong className="text-gray-900">
           The AI does no arithmetic.</strong> Every number - actuals, forecast, savings opportunity -
           is calculated by the same formula every time, with no model involved.
         </p>
@@ -296,7 +296,7 @@ export default function ReadmeTab() {
 
       {/* Architecture */}
       <div className="space-y-4">
-        <h3 className="text-sm font-semibold text-gray-300 tracking-wider">
+        <h3 className="text-sm font-semibold text-gray-700 tracking-wider">
           Architecture
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -312,7 +312,7 @@ export default function ReadmeTab() {
           <ArchCard
             step="Step 2 - recalculates instantly"
             title="Roll-up and Forecast"
-            color="border-green-500"
+            color="border-green-600"
             lines={[
               "The calculation layer sums the mapped entries into a cost tree and applies contracted rates to build the forecast. Same inputs always give the same outputs - no AI is involved in the numbers.",
               "The forecast applies the right escalation rate for each cost category, models how rates change at each contract renewal, and runs three scenarios: Base (current contracts), Optimised (switching to a lower-priced supplier at renewal), and Stressed (costs rise faster, with a housing spike at renewal).",
@@ -332,43 +332,43 @@ export default function ReadmeTab() {
 
       {/* Cost tree */}
       <div className="space-y-4">
-        <h3 className="text-sm font-semibold text-gray-300 tracking-wider">
+        <h3 className="text-sm font-semibold text-gray-700 tracking-wider">
           Cost Tree - Scope and Structure
         </h3>
-        <p className="text-xs text-gray-400 max-w-2xl">
+        <p className="text-xs text-gray-600 max-w-2xl">
           Qatar operations · QAR · 26 cost items · items below QAR 500k excluded
         </p>
-        <div className="bg-gray-800 rounded-xl p-4 overflow-x-auto">
+        <div className="bg-white border border-gray-200 rounded-xl p-4 overflow-x-auto">
           <CostTreeSVG />
         </div>
       </div>
 
       {/* How to read */}
       <div className="space-y-3">
-        <h3 className="text-sm font-semibold text-gray-300 tracking-wider">
+        <h3 className="text-sm font-semibold text-gray-700 tracking-wider">
           How to Read the Dashboard
         </h3>
-        <ul className="space-y-2 text-sm text-gray-400 max-w-2xl">
+        <ul className="space-y-2 text-sm text-gray-600 max-w-2xl">
           <li className="flex gap-3">
-            <span className="text-blue-400 shrink-0">①</span>
-            <span><strong className="text-gray-200">Click any node</strong> in the cost tree to drill into it - the chart updates to show that node&apos;s actuals and forecast across all active scenarios.</span>
+            <span className="text-blue-600 shrink-0">①</span>
+            <span><strong className="text-gray-800">Click any node</strong> in the cost tree to drill into it - the chart updates to show that node&apos;s actuals and forecast across all active scenarios.</span>
           </li>
           <li className="flex gap-3">
-            <span className="text-blue-400 shrink-0">②</span>
-            <span><strong className="text-gray-200">Scenario toggle</strong> switches between Base (costs as agreed in current contracts), Optimised (switch to a lower-priced supplier when contracts renew - the saving shows as a step down in the forecast line), and Stressed (costs rise faster, with a housing spike at the 2027 renewal). Base is always on; the others overlay as dashed lines.</span>
+            <span className="text-blue-600 shrink-0">②</span>
+            <span><strong className="text-gray-800">Scenario toggle</strong> switches between Base (costs as agreed in current contracts), Optimised (switch to a lower-priced supplier when contracts renew - the saving shows as a step down in the forecast line), and Stressed (costs rise faster, with a housing spike at the 2027 renewal). Base is always on; the others overlay as dashed lines.</span>
           </li>
           <li className="flex gap-3">
-            <span className="text-blue-400 shrink-0">③</span>
-            <span><strong className="text-gray-200">Sliders</strong> flex volume assumptions - occupancy, headcount, meal rate. Escalation rates are locked to contract terms and controlled via scenarios, not sliders.</span>
+            <span className="text-blue-600 shrink-0">③</span>
+            <span><strong className="text-gray-800">Sliders</strong> flex volume assumptions - occupancy, headcount, meal rate. Escalation rates are locked to contract terms and controlled via scenarios, not sliders.</span>
           </li>
           <li className="flex gap-3">
-            <span className="text-blue-400 shrink-0">④</span>
-            <span><strong className="text-gray-200">Cost flags table</strong> lists every area where we are paying above what a competing supplier quoted. The annual savings column shows how much we would save per year at current volumes if we switched - this is the same gap you see between the Base and Optimised forecast lines.</span>
+            <span className="text-blue-600 shrink-0">④</span>
+            <span><strong className="text-gray-800">Cost flags table</strong> lists every area where we are paying above what a competing supplier quoted. The annual savings column shows how much we would save per year at current volumes if we switched - this is the same gap you see between the Base and Optimised forecast lines.</span>
           </li>
         </ul>
       </div>
 
-      <div className="text-xs text-gray-400 border-t border-gray-800 pt-4">
+      <div className="text-xs text-gray-600 border-t border-gray-200 pt-4">
         Synthetic data · Numbers are illustrative
       </div>
     </div>

@@ -24,7 +24,7 @@ function NodeRow({ node, selectedPath, onSelect, depth = 0, forceOpen, onManualT
     <div>
       <div
         className={`flex items-center gap-1 py-1 px-2 rounded cursor-pointer text-sm transition-colors ${
-          isSelected ? "bg-blue-600/30 text-white" : "hover:bg-gray-700/40 text-gray-300"
+          isSelected ? "bg-blue-50 text-gray-900" : "hover:bg-gray-50 text-gray-700"
         }`}
         style={{ paddingLeft: `${depth * 16 + 8}px` }}
         onClick={() => {
@@ -35,14 +35,14 @@ function NodeRow({ node, selectedPath, onSelect, depth = 0, forceOpen, onManualT
           }
         }}
       >
-        <span className="w-4 shrink-0 text-gray-500 text-xs">
+        <span className="w-4 shrink-0 text-gray-600 text-xs">
           {hasChildren ? (isOpen ? "▾" : "▸") : "·"}
         </span>
-        {node.flagged && <span className="text-yellow-400 text-xs mr-1">⚑</span>}
+        {node.flagged && <span className="text-amber-600 text-xs mr-1">⚑</span>}
         <span className={`flex-1 truncate ${depth === 0 ? "font-semibold" : ""}`}>
           {node.name}
         </span>
-        <span className="ml-2 font-mono text-xs text-gray-400 shrink-0">
+        <span className="ml-2 font-mono text-xs text-gray-600 shrink-0">
           {fmt(latest)}
         </span>
       </div>
@@ -87,22 +87,22 @@ export default function CostTree({ tree, selectedPath, onSelect }: TreePanelProp
   useEffect(() => { checkScroll(); });
 
   return (
-    <div className="bg-gray-800 rounded-xl p-4">
+    <div className="bg-white border border-gray-200 rounded-xl p-4">
       <div className="flex justify-between items-center mb-3">
-        <h3 className="text-sm font-semibold text-gray-200 tracking-wider">
+        <h3 className="text-sm font-semibold text-gray-800 tracking-wider">
           Cost Tree
         </h3>
         <div className="flex items-center gap-2 text-xs">
           <button
             onClick={() => setForceOpen(true)}
-            className="text-blue-400 hover:text-blue-300"
+            className="text-blue-600 hover:text-blue-800"
           >
             Expand all
           </button>
-          <span className="text-gray-600">·</span>
+          <span className="text-gray-400">·</span>
           <button
             onClick={() => setForceOpen(false)}
-            className="text-blue-400 hover:text-blue-300"
+            className="text-blue-600 hover:text-blue-800"
           >
             Collapse
           </button>
@@ -123,11 +123,11 @@ export default function CostTree({ tree, selectedPath, onSelect }: TreePanelProp
             forceOpen={forceOpen}
             onManualToggle={() => setForceOpen(undefined)}
           />
-          <p className="text-xs text-gray-400 mt-4 px-2">⚑ = paying above market quote</p>
+          <p className="text-xs text-gray-600 mt-4 px-2">⚑ = paying above market quote</p>
         </div>
 
         {showFade && (
-          <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-gray-800 to-transparent pointer-events-none" />
+          <div className="absolute bottom-0 left-0 right-0 h-10 bg-gradient-to-t from-white to-transparent pointer-events-none" />
         )}
       </div>
     </div>
